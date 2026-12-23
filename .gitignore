@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+data/
+runs/
+*.pth
+!checkpoints/*.pth
+*.npz
+*.zip
+.ipynb_checkpoints/
+paper/figures/*.png
+paper/main.aux
+paper/main.log
+paper/main.out
+paper/main.bbl
+paper/main.blg
