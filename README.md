@@ -47,42 +47,27 @@ included. Raw = softmax expectation; Sum = online sum-product; Vit = Viterbi.
 |---|---|---:|---:|---:|
 | PPG-DaLiA (15-fold LOSO) | BeliefPPG paper | – | 3.57 | 3.18 |
 | | BeliefPPG retrained | – | 3.941 | 3.525 |
-| | **Teacher → Hybrid (this work)** | **3.106** | **2.955** | **2.979** |
+| | **Teacher → Hybrid (this work)** | **3.319** | **3.158** | **3.042** |
 | WESAD (15-fold LOSO) | BeliefPPG paper | – | 4.28 | 4.02 |
 | | BeliefPPG retrained | – | 4.209 | 3.848 |
-| | **Teacher → Hybrid (this work)** | **4.176** | **4.241** | **4.221** |
+| | **Teacher → Hybrid (this work)** | **4.228** | **4.254** | **4.264** |
 | BAMI-1 (25-fold LOSO) | BeliefPPG paper | – | 2.00 | 2.12 |
-| | **Teacher → Hybrid (this work)** | 1.804 | 1.774 | **1.842** |
+| | **Teacher → Hybrid (this work)** | 1.809 | **1.810** | **1.853** |
 | BAMI-2 (23-fold LOSO) | BeliefPPG paper | – | 1.48 | 1.46 |
-| | **Teacher → Hybrid (this work)** | **0.998** | **1.001** | **1.229** |
+| | **Teacher → Hybrid (this work)** | **1.033** | **1.037** | **1.265** |
 | IEEE train (12-fold LOSO) | BeliefPPG paper | 1.75 | – | 1.47 |
-| | **Teacher → Hybrid (this work)** | 1.377 | **1.091** | **1.089** |
+| | **Teacher → Hybrid (this work)** | 1.384 | **1.094** | **1.087** |
 | IEEE test (10-fold LOSO) | BeliefPPG paper | 3.78 | – | 3.06 |
-| | **Teacher → Hybrid (this work)** | **3.981** | **3.514** | 3.015 |
+| | **Teacher → Hybrid (this work)** | 3.960 | 3.496 | **2.995** |
 
-### Retrained verification and released weights (2026-12-30)
+### Released checkpoints and verification
 
-All 100 released fold checkpoints were retrained with the code in this
-repository and verified with `train_eval.py eval`. They are stored under
-`checkpoints/<dataset>/fold<k>/best.pth`, together with `summary.json`,
-`hmm_sweep.csv`, and SHA-256 hashes in `checkpoints/manifest.json`. See
-`checkpoints/README.md` for loading/evaluation details.
-
-| Dataset | Folds | Raw | Sum-product | Viterbi |
-|---|---:|---:|---:|---:|
-| PPG-DaLiA | 15 | 3.319 | 3.158 | 3.042 |
-| WESAD | 15 | 4.228 | 4.254 | 4.264 |
-| BAMI-1 | 25 | 1.809 | 1.810 | 1.853 |
-| BAMI-2 | 23 | 1.033 | 1.037 | 1.265 |
-| IEEE train | 12 | 1.384 | 1.094 | 1.087 |
-| IEEE test | 10 | 3.960 | 3.496 | 2.995 |
-
-These fresh retrains differ slightly from the reference paper runs on some
-datasets because of stochastic teacher/hybrid training; IEEE train/test
-verification used the original fold-group splits (`0-3/4-7/8-11` and
-`0-3/4-6/7-9`). See `RESULTS.md` for both the reference and verified tables.
-
-See `RESULTS.md` for the complete public-only table and notes.
+All numbers in the table above are the verified results of the 100 retrained
+fold checkpoints stored under `checkpoints/<dataset>/fold<k>/best.pth`.
+Each dataset directory also includes `summary.json` and `hmm_sweep.csv`, and
+`checkpoints/manifest.json` records SHA-256 hashes and per-fold metrics.
+See `checkpoints/README.md` for loading/evaluation details and `RESULTS.md`
+for the complete public-only tables and notes.
 
 ## Install
 
