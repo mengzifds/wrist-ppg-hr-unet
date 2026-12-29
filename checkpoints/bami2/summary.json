@@ -1,0 +1,197 @@
+{
+  "dataset": "bami2",
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "methods": {
+    "raw": {
+      "config": {
+        "sigma_scale": 0.25,
+        "temp": 0.4
+      },
+      "mae_mean": 1.0333329154097515,
+      "mae_std": 0.5626495389769509,
+      "h5_mean": 0.9863283655622612
+    },
+    "sum": {
+      "config": {
+        "sigma_scale": 4.0,
+        "temp": 0.3
+      },
+      "mae_mean": 1.0368382386539294,
+      "mae_std": 0.535979743640025,
+      "h5_mean": 0.987067372829166
+    },
+    "vit": {
+      "config": {
+        "sigma_scale": 0.25,
+        "temp": 0.3
+      },
+      "mae_mean": 1.2645553091297979,
+      "mae_std": 0.25994650302464484,
+      "h5_mean": 0.9855893582953563
+    }
+  },
+  "per_fold_raw": [
+    {
+      "fold": 0,
+      "subject": "BAMI2_1",
+      "raw_mae": 0.8128422498703003,
+      "tail": 2
+    },
+    {
+      "fold": 1,
+      "subject": "BAMI2_10",
+      "raw_mae": 1.0752019882202148,
+      "tail": 2
+    },
+    {
+      "fold": 2,
+      "subject": "BAMI2_11",
+      "raw_mae": 0.9552156925201416,
+      "tail": 2
+    },
+    {
+      "fold": 3,
+      "subject": "BAMI2_12",
+      "raw_mae": 0.8271541595458984,
+      "tail": 2
+    },
+    {
+      "fold": 4,
+      "subject": "BAMI2_13",
+      "raw_mae": 0.8671295642852783,
+      "tail": 2
+    },
+    {
+      "fold": 5,
+      "subject": "BAMI2_14",
+      "raw_mae": 0.8227959275245667,
+      "tail": 2
+    },
+    {
+      "fold": 6,
+      "subject": "BAMI2_15",
+      "raw_mae": 1.1453505754470825,
+      "tail": 2
+    },
+    {
+      "fold": 7,
+      "subject": "BAMI2_16",
+      "raw_mae": 0.8284659385681152,
+      "tail": 2
+    },
+    {
+      "fold": 8,
+      "subject": "BAMI2_17",
+      "raw_mae": 0.8563976883888245,
+      "tail": 2
+    },
+    {
+      "fold": 9,
+      "subject": "BAMI2_18",
+      "raw_mae": 0.7550903558731079,
+      "tail": 2
+    },
+    {
+      "fold": 10,
+      "subject": "BAMI2_19",
+      "raw_mae": 0.718090295791626,
+      "tail": 2
+    },
+    {
+      "fold": 11,
+      "subject": "BAMI2_2",
+      "raw_mae": 0.9536190032958984,
+      "tail": 2
+    },
+    {
+      "fold": 12,
+      "subject": "BAMI2_20",
+      "raw_mae": 0.81694096326828,
+      "tail": 2
+    },
+    {
+      "fold": 13,
+      "subject": "BAMI2_21",
+      "raw_mae": 1.007949948310852,
+      "tail": 2
+    },
+    {
+      "fold": 14,
+      "subject": "BAMI2_22",
+      "raw_mae": 3.226755142211914,
+      "tail": 2
+    },
+    {
+      "fold": 15,
+      "subject": "BAMI2_23",
+      "raw_mae": 2.1759369373321533,
+      "tail": 2
+    },
+    {
+      "fold": 16,
+      "subject": "BAMI2_3",
+      "raw_mae": 0.7197922468185425,
+      "tail": 2
+    },
+    {
+      "fold": 17,
+      "subject": "BAMI2_4",
+      "raw_mae": 0.6321483850479126,
+      "tail": 2
+    },
+    {
+      "fold": 18,
+      "subject": "BAMI2_5",
+      "raw_mae": 0.8235271573066711,
+      "tail": 2
+    },
+    {
+      "fold": 19,
+      "subject": "BAMI2_6",
+      "raw_mae": 0.9424305558204651,
+      "tail": 2
+    },
+    {
+      "fold": 20,
+      "subject": "BAMI2_7",
+      "raw_mae": 0.9840006828308105,
+      "tail": 2
+    },
+    {
+      "fold": 21,
+      "subject": "BAMI2_8",
+      "raw_mae": 0.8199664950370789,
+      "tail": 2
+    },
+    {
+      "fold": 22,
+      "subject": "BAMI2_9",
+      "raw_mae": 0.999855101108551,
+      "tail": 2
+    }
+  ]
+}

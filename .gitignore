@@ -3,7 +3,9 @@ __pycache__/
 data/
 runs/
 *.pth
-!checkpoints/*.pth
+!checkpoints/
+!checkpoints/**/
+!checkpoints/**/*.pth
 *.npz
 *.zip
 .ipynb_checkpoints/

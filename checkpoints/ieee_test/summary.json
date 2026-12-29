@@ -1,0 +1,107 @@
+{
+  "dataset": "ieee_test",
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "methods": {
+    "raw": {
+      "config": {
+        "sigma_scale": 0.25,
+        "temp": 0.3
+      },
+      "mae_mean": 3.9604744493961332,
+      "mae_std": 4.155353704614134,
+      "h5_mean": 0.8392057970706535
+    },
+    "sum": {
+      "config": {
+        "sigma_scale": 0.25,
+        "temp": 0.3
+      },
+      "mae_mean": 3.4957556188106538,
+      "mae_std": 3.578000997622963,
+      "h5_mean": 0.8391343794021161
+    },
+    "vit": {
+      "config": {
+        "distr": "laplace",
+        "sigma_scale": 0.5,
+        "temp": 0.75
+      },
+      "mae_mean": 2.995362913608551,
+      "mae_std": 3.784738240026733,
+      "h5_mean": 0.8780791449975274
+    }
+  },
+  "per_fold_raw": [
+    {
+      "fold": 0,
+      "subject": "test_g00",
+      "raw_mae": 12.252259254455566,
+      "tail": 2
+    },
+    {
+      "fold": 1,
+      "subject": "test_g01",
+      "raw_mae": 1.8727632761001587,
+      "tail": 2
+    },
+    {
+      "fold": 2,
+      "subject": "test_g02",
+      "raw_mae": 1.4539103507995605,
+      "tail": 2
+    },
+    {
+      "fold": 3,
+      "subject": "test_g03",
+      "raw_mae": 11.08852767944336,
+      "tail": 2
+    },
+    {
+      "fold": 4,
+      "subject": "test_g04",
+      "raw_mae": 2.1627674102783203,
+      "tail": 2
+    },
+    {
+      "fold": 5,
+      "subject": "test_g05",
+      "raw_mae": 3.3369719982147217,
+      "tail": 2
+    },
+    {
+      "fold": 6,
+      "subject": "test_g06",
+      "raw_mae": 3.4742660522460938,
+      "tail": 2
+    },
+    {
+      "fold": 7,
+      "subject": "test_g07",
+      "raw_mae": 1.496803879737854,
+      "tail": 2
+    },
+    {
+      "fold": 8,
+      "subject": "test_g08",
+      "raw_mae": 1.6783316135406494,
+      "tail": 2
+    },
+    {
+      "fold": 9,
+      "subject": "test_g09",
+      "raw_mae": 0.78814297914505,
+      "tail": 2
+    }
+  ]
+}

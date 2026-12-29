@@ -1,0 +1,1423 @@
+{
+  "created": "2026-12-30 01:36:48",
+  "description": "Final Teacher-to-Hybrid warm-start LOSO fold checkpoints selected by validation MAE under the released training recipe.",
+  "datasets": {
+    "ppgdalia": {
+      "n_folds": 15,
+      "metrics": {
+        "raw": {
+          "config": {
+            "sigma_scale": 0.25,
+            "temp": 0.4
+          },
+          "mae_mean": 3.318799122174581,
+          "mae_std": 1.6197005670145843,
+          "h5_mean": 0.8340019268312452
+        },
+        "sum": {
+          "config": {
+            "sigma_scale": 0.5,
+            "temp": 0.3
+          },
+          "mae_mean": 3.158467745780945,
+          "mae_std": 1.4569949822052544,
+          "h5_mean": 0.8292334597362778
+        },
+        "vit": {
+          "config": {
+            "sigma_scale": 0.5,
+            "temp": 0.6
+          },
+          "mae_mean": 3.041819953918457,
+          "mae_std": 1.2769303606861735,
+          "h5_mean": 0.8359096177354012
+        }
+      },
+      "per_fold_raw": [
+        {
+          "fold": 0,
+          "subject": "S1",
+          "raw_mae": 3.3311119079589844,
+          "tail": 2
+        },
+        {
+          "fold": 1,
+          "subject": "S2",
+          "raw_mae": 3.326645851135254,
+          "tail": 2
+        },
+        {
+          "fold": 2,
+          "subject": "S3",
+          "raw_mae": 1.7899513244628906,
+          "tail": 2
+        },
+        {
+          "fold": 3,
+          "subject": "S4",
+          "raw_mae": 4.169690132141113,
+          "tail": 2
+        },
+        {
+          "fold": 4,
+          "subject": "S5",
+          "raw_mae": 5.513729095458984,
+          "tail": 2
+        },
+        {
+          "fold": 5,
+          "subject": "S6",
+          "raw_mae": 1.626215934753418,
+          "tail": 2
+        },
+        {
+          "fold": 6,
+          "subject": "S7",
+          "raw_mae": 1.769126057624817,
+          "tail": 2
+        },
+        {
+          "fold": 7,
+          "subject": "S8",
+          "raw_mae": 6.379455089569092,
+          "tail": 2
+        },
+        {
+          "fold": 8,
+          "subject": "S9",
+          "raw_mae": 5.463332653045654,
+          "tail": 2
+        },
+        {
+          "fold": 9,
+          "subject": "S10",
+          "raw_mae": 1.2263678312301636,
+          "tail": 2
+        },
+        {
+          "fold": 10,
+          "subject": "S11",
+          "raw_mae": 2.4839088916778564,
+          "tail": 2
+        },
+        {
+          "fold": 11,
+          "subject": "S12",
+          "raw_mae": 4.420424938201904,
+          "tail": 2
+        },
+        {
+          "fold": 12,
+          "subject": "S13",
+          "raw_mae": 1.925573468208313,
+          "tail": 2
+        },
+        {
+          "fold": 13,
+          "subject": "S14",
+          "raw_mae": 2.3577864170074463,
+          "tail": 2
+        },
+        {
+          "fold": 14,
+          "subject": "S15",
+          "raw_mae": 3.9986672401428223,
+          "tail": 2
+        }
+      ],
+      "files": [
+        {
+          "fold": 0,
+          "path": "ppgdalia/fold0/best.pth",
+          "size_bytes": 401258,
+          "sha256": "0a9d76ec9ba8b8d45964a8566686d96269aad1a1bf2dfeb859a98a2ac5b27d3f"
+        },
+        {
+          "fold": 1,
+          "path": "ppgdalia/fold1/best.pth",
+          "size_bytes": 401258,
+          "sha256": "fdcd9464c1300d3c4c7dde7bb01d3eb308155897f8265c09f17839b53c24cc7a"
+        },
+        {
+          "fold": 2,
+          "path": "ppgdalia/fold2/best.pth",
+          "size_bytes": 401258,
+          "sha256": "2eb6517a1f5dee9a90b1e54911373b8debe4763dbc60b5086dd861da2d870b16"
+        },
+        {
+          "fold": 3,
+          "path": "ppgdalia/fold3/best.pth",
+          "size_bytes": 401258,
+          "sha256": "f1415e2b20c76afc55367aa55c8f14457c350ad4d8b457e50d621276ceb70473"
+        },
+        {
+          "fold": 4,
+          "path": "ppgdalia/fold4/best.pth",
+          "size_bytes": 401258,
+          "sha256": "3b9775994401f520700d08a16f1d59a6b9d31d8c2970fe58fd359b63875a40be"
+        },
+        {
+          "fold": 5,
+          "path": "ppgdalia/fold5/best.pth",
+          "size_bytes": 401258,
+          "sha256": "6a5e33a08ece7be7db14f4671fece555499930a920e7c34a6eb5a41b9266ec00"
+        },
+        {
+          "fold": 6,
+          "path": "ppgdalia/fold6/best.pth",
+          "size_bytes": 401258,
+          "sha256": "274eabd10d9b929eaea48ecd904d1576da33b608566610e04d5698d7d51889e5"
+        },
+        {
+          "fold": 7,
+          "path": "ppgdalia/fold7/best.pth",
+          "size_bytes": 401258,
+          "sha256": "be7bd54846d046999b95e239a8878f270bf0a3d241cce886120dfd5edccbd2d0"
+        },
+        {
+          "fold": 8,
+          "path": "ppgdalia/fold8/best.pth",
+          "size_bytes": 401258,
+          "sha256": "3aed5f0a8bcccd94552be871a41bc48109d06d281f6605fa444d1c780e36ddc7"
+        },
+        {
+          "fold": 9,
+          "path": "ppgdalia/fold9/best.pth",
+          "size_bytes": 401258,
+          "sha256": "60ab9e3a96b26590907f48029d853c708850f628d9079af1a71293ec3694f57e"
+        },
+        {
+          "fold": 10,
+          "path": "ppgdalia/fold10/best.pth",
+          "size_bytes": 401258,
+          "sha256": "35a3d01e5b0af6476e647289e17eeb8c144f7352b8e26985a84e067f3312b112"
+        },
+        {
+          "fold": 11,
+          "path": "ppgdalia/fold11/best.pth",
+          "size_bytes": 401258,
+          "sha256": "6682588fa871305fb71b4b8cc204708e84fa82082e811c7356320cfbe7eb75fc"
+        },
+        {
+          "fold": 12,
+          "path": "ppgdalia/fold12/best.pth",
+          "size_bytes": 401258,
+          "sha256": "8a07e36ce327b834225de766bf222f010ba05589281cf35cf46cd474e661f4fa"
+        },
+        {
+          "fold": 13,
+          "path": "ppgdalia/fold13/best.pth",
+          "size_bytes": 401258,
+          "sha256": "ac531928833c561f694364753197cee5c32c1797c52b690b6588ed16cb5f280a"
+        },
+        {
+          "fold": 14,
+          "path": "ppgdalia/fold14/best.pth",
+          "size_bytes": 401258,
+          "sha256": "090efa8fe2156a0152a4b0a199ce5b240f17b45c7b6aaf1ac581069a957482c0"
+        }
+      ]
+    },
+    "wesad": {
+      "n_folds": 15,
+      "metrics": {
+        "raw": {
+          "config": {
+            "sigma_scale": 0.25,
+            "temp": 0.5
+          },
+          "mae_mean": 4.227563826243083,
+          "mae_std": 1.8454816100222051,
+          "h5_mean": 0.7597008316812297
+        },
+        "sum": {
+          "config": {
+            "sigma_scale": 4.0,
+            "temp": 0.4
+          },
+          "mae_mean": 4.253624391555786,
+          "mae_std": 1.78058986585477,
+          "h5_mean": 0.761186641191679
+        },
+        "vit": {
+          "config": {
+            "sigma_scale": 0.25,
+            "temp": 0.75
+          },
+          "mae_mean": 4.263638687133789,
+          "mae_std": 1.417595833834956,
+          "h5_mean": 0.7464353287064878
+        }
+      },
+      "per_fold_raw": [
+        {
+          "fold": 0,
+          "subject": "S10",
+          "raw_mae": 2.6910219192504883,
+          "tail": 0
+        },
+        {
+          "fold": 1,
+          "subject": "S11",
+          "raw_mae": 5.5692243576049805,
+          "tail": 0
+        },
+        {
+          "fold": 2,
+          "subject": "S13",
+          "raw_mae": 3.4205129146575928,
+          "tail": 0
+        },
+        {
+          "fold": 3,
+          "subject": "S14",
+          "raw_mae": 1.8754630088806152,
+          "tail": 0
+        },
+        {
+          "fold": 4,
+          "subject": "S15",
+          "raw_mae": 3.44864559173584,
+          "tail": 0
+        },
+        {
+          "fold": 5,
+          "subject": "S16",
+          "raw_mae": 3.156796455383301,
+          "tail": 0
+        },
+        {
+          "fold": 6,
+          "subject": "S17",
+          "raw_mae": 6.554764270782471,
+          "tail": 0
+        },
+        {
+          "fold": 7,
+          "subject": "S2",
+          "raw_mae": 3.839599370956421,
+          "tail": 0
+        },
+        {
+          "fold": 8,
+          "subject": "S3",
+          "raw_mae": 7.9928975105285645,
+          "tail": 0
+        },
+        {
+          "fold": 9,
+          "subject": "S4",
+          "raw_mae": 2.6366119384765625,
+          "tail": 0
+        },
+        {
+          "fold": 10,
+          "subject": "S5",
+          "raw_mae": 7.3613080978393555,
+          "tail": 0
+        },
+        {
+          "fold": 11,
+          "subject": "S6",
+          "raw_mae": 2.975531578063965,
+          "tail": 0
+        },
+        {
+          "fold": 12,
+          "subject": "S7",
+          "raw_mae": 4.758642196655273,
+          "tail": 0
+        },
+        {
+          "fold": 13,
+          "subject": "S8",
+          "raw_mae": 4.183986663818359,
+          "tail": 0
+        },
+        {
+          "fold": 14,
+          "subject": "S9",
+          "raw_mae": 2.948451519012451,
+          "tail": 0
+        }
+      ],
+      "files": [
+        {
+          "fold": 0,
+          "path": "wesad/fold0/best.pth",
+          "size_bytes": 400042,
+          "sha256": "8e3a175252d7dda453846b97daf706b900ca49208c2b1f7a14403d90db0c2e02"
+        },
+        {
+          "fold": 1,
+          "path": "wesad/fold1/best.pth",
+          "size_bytes": 400042,
+          "sha256": "e1818307b9e1b40dea7c9156f2c179abd8c7e56e9d021fbf7adf14d0398c2a3a"
+        },
+        {
+          "fold": 2,
+          "path": "wesad/fold2/best.pth",
+          "size_bytes": 400042,
+          "sha256": "f9e5146d8e79e03caa34b9d9438bb534fc25481541201ea027ab0aaaaef0b305"
+        },
+        {
+          "fold": 3,
+          "path": "wesad/fold3/best.pth",
+          "size_bytes": 400042,
+          "sha256": "68fcf4c0f832161435260c870afcf56393dd92412e7c3329a999a18b2c901bdd"
+        },
+        {
+          "fold": 4,
+          "path": "wesad/fold4/best.pth",
+          "size_bytes": 400042,
+          "sha256": "9225a55f2a16b9a4858f47e5574cf3ea270d497426c29aba7e5cd8d9f6d200dc"
+        },
+        {
+          "fold": 5,
+          "path": "wesad/fold5/best.pth",
+          "size_bytes": 400042,
+          "sha256": "1ec96ed32fdb1c284420e0719e399b4174451093ff49ff04e6280801f585875e"
+        },
+        {
+          "fold": 6,
+          "path": "wesad/fold6/best.pth",
+          "size_bytes": 400042,
+          "sha256": "f099906ed5c97da569c19f91f702a6e62754cf60f7d787c9c97dcd52ed4e3271"
+        },
+        {
+          "fold": 7,
+          "path": "wesad/fold7/best.pth",
+          "size_bytes": 400042,
+          "sha256": "9fec57ce12853ac65df83b9686427d3885f11ffbd2d67f1ebd685c0f6f35b029"
+        },
+        {
+          "fold": 8,
+          "path": "wesad/fold8/best.pth",
+          "size_bytes": 400042,
+          "sha256": "d6bf0edc2bafc6345e6e4d2fe90b65342d463541efc8afb7a09ca06a568f2a07"
+        },
+        {
+          "fold": 9,
+          "path": "wesad/fold9/best.pth",
+          "size_bytes": 400042,
+          "sha256": "d84a16ed3dfe87a1c2fe9ae0afdad2448e41f113186cad33276536039e951238"
+        },
+        {
+          "fold": 10,
+          "path": "wesad/fold10/best.pth",
+          "size_bytes": 400042,
+          "sha256": "ecea5b5b8f4c3c913db5bbedcbde52f888e8534ad23603ba7c232fc861b5ba74"
+        },
+        {
+          "fold": 11,
+          "path": "wesad/fold11/best.pth",
+          "size_bytes": 400042,
+          "sha256": "89458a34de1c5f3832d865d304bee55c3e9bf50176ccb12ea13e17762ca95498"
+        },
+        {
+          "fold": 12,
+          "path": "wesad/fold12/best.pth",
+          "size_bytes": 400042,
+          "sha256": "92e8038d925efb042cfe060218621a58c15cf2bf30d8ee5beeff0dd94ad6682b"
+        },
+        {
+          "fold": 13,
+          "path": "wesad/fold13/best.pth",
+          "size_bytes": 400042,
+          "sha256": "275624a8a8e012485f55c2a8e1fc8ad12f7dd595966fbd42a4b7977432ed036e"
+        },
+        {
+          "fold": 14,
+          "path": "wesad/fold14/best.pth",
+          "size_bytes": 400042,
+          "sha256": "a7281d79a83ef01d5d4f432ea8801c6927264cb18813540da63f4aca726d1d6e"
+        }
+      ]
+    },
+    "bami1": {
+      "n_folds": 25,
+      "metrics": {
+        "raw": {
+          "config": {
+            "sigma_scale": 0.25,
+            "temp": 0.75
+          },
+          "mae_mean": 1.808936414718628,
+          "mae_std": 0.8982054360013942,
+          "h5_mean": 0.9540879715761992
+        },
+        "sum": {
+          "config": {
+            "sigma_scale": 4.0,
+            "temp": 0.6
+          },
+          "mae_mean": 1.8097362279891969,
+          "mae_std": 0.8632411116838046,
+          "h5_mean": 0.9542367973931762
+        },
+        "vit": {
+          "config": {
+            "sigma_scale": 0.25,
+            "temp": 0.4
+          },
+          "mae_mean": 1.8529663276672363,
+          "mae_std": 0.4908291014448917,
+          "h5_mean": 0.9555415269868343
+        }
+      },
+      "per_fold_raw": [
+        {
+          "fold": 0,
+          "subject": "BAMI1_1",
+          "raw_mae": 1.3078807592391968,
+          "tail": 2
+        },
+        {
+          "fold": 1,
+          "subject": "BAMI1_10",
+          "raw_mae": 1.5498512983322144,
+          "tail": 2
+        },
+        {
+          "fold": 2,
+          "subject": "BAMI1_11",
+          "raw_mae": 1.7455339431762695,
+          "tail": 2
+        },
+        {
+          "fold": 3,
+          "subject": "BAMI1_12",
+          "raw_mae": 1.5124826431274414,
+          "tail": 2
+        },
+        {
+          "fold": 4,
+          "subject": "BAMI1_13",
+          "raw_mae": 1.5066745281219482,
+          "tail": 2
+        },
+        {
+          "fold": 5,
+          "subject": "BAMI1_14",
+          "raw_mae": 1.5709874629974365,
+          "tail": 2
+        },
+        {
+          "fold": 6,
+          "subject": "BAMI1_15",
+          "raw_mae": 3.0613467693328857,
+          "tail": 2
+        },
+        {
+          "fold": 7,
+          "subject": "BAMI1_16",
+          "raw_mae": 2.099569320678711,
+          "tail": 2
+        },
+        {
+          "fold": 8,
+          "subject": "BAMI1_17",
+          "raw_mae": 1.3450173139572144,
+          "tail": 2
+        },
+        {
+          "fold": 9,
+          "subject": "BAMI1_18",
+          "raw_mae": 1.3677934408187866,
+          "tail": 2
+        },
+        {
+          "fold": 10,
+          "subject": "BAMI1_19",
+          "raw_mae": 1.1295593976974487,
+          "tail": 2
+        },
+        {
+          "fold": 11,
+          "subject": "BAMI1_2",
+          "raw_mae": 1.5772287845611572,
+          "tail": 2
+        },
+        {
+          "fold": 12,
+          "subject": "BAMI1_20",
+          "raw_mae": 1.303880214691162,
+          "tail": 2
+        },
+        {
+          "fold": 13,
+          "subject": "BAMI1_21",
+          "raw_mae": 1.6252409219741821,
+          "tail": 2
+        },
+        {
+          "fold": 14,
+          "subject": "BAMI1_22",
+          "raw_mae": 1.4845389127731323,
+          "tail": 2
+        },
+        {
+          "fold": 15,
+          "subject": "BAMI1_23",
+          "raw_mae": 1.7137556076049805,
+          "tail": 2
+        },
+        {
+          "fold": 16,
+          "subject": "BAMI1_24",
+          "raw_mae": 1.1744431257247925,
+          "tail": 2
+        },
+        {
+          "fold": 17,
+          "subject": "BAMI1_25",
+          "raw_mae": 2.200479507446289,
+          "tail": 2
+        },
+        {
+          "fold": 18,
+          "subject": "BAMI1_3",
+          "raw_mae": 1.453115701675415,
+          "tail": 2
+        },
+        {
+          "fold": 19,
+          "subject": "BAMI1_4",
+          "raw_mae": 1.0270774364471436,
+          "tail": 2
+        },
+        {
+          "fold": 20,
+          "subject": "BAMI1_5",
+          "raw_mae": 5.5821614265441895,
+          "tail": 2
+        },
+        {
+          "fold": 21,
+          "subject": "BAMI1_6",
+          "raw_mae": 2.242676019668579,
+          "tail": 2
+        },
+        {
+          "fold": 22,
+          "subject": "BAMI1_7",
+          "raw_mae": 1.8472691774368286,
+          "tail": 2
+        },
+        {
+          "fold": 23,
+          "subject": "BAMI1_8",
+          "raw_mae": 2.106001853942871,
+          "tail": 2
+        },
+        {
+          "fold": 24,
+          "subject": "BAMI1_9",
+          "raw_mae": 1.6888447999954224,
+          "tail": 2
+        }
+      ],
+      "files": [
+        {
+          "fold": 0,
+          "path": "bami1/fold0/best.pth",
+          "size_bytes": 401194,
+          "sha256": "b515db184b5d9742229adbefdabf87cc09ef0d974875d5965ba3fd34f4430437"
+        },
+        {
+          "fold": 1,
+          "path": "bami1/fold1/best.pth",
+          "size_bytes": 401194,
+          "sha256": "05434b8b2d21817dcbdba998ad796cb8ae44d5e73d4431e821d9d662da09d889"
+        },
+        {
+          "fold": 2,
+          "path": "bami1/fold2/best.pth",
+          "size_bytes": 401194,
+          "sha256": "8ec834723220ccd87c5bed53c02abe6cbca2f03b6a6ae8d9a9466cfa1a4a6e24"
+        },
+        {
+          "fold": 3,
+          "path": "bami1/fold3/best.pth",
+          "size_bytes": 401194,
+          "sha256": "86a6ae424b0b05d6aec01ff5fe4c86ba97cceade967e5f39c8c471aeecb3dcbe"
+        },
+        {
+          "fold": 4,
+          "path": "bami1/fold4/best.pth",
+          "size_bytes": 401194,
+          "sha256": "223107f0d8c1c3b77fb5de3199df2a03cc44bb3dc853ff4ae72951d681cab592"
+        },
+        {
+          "fold": 5,
+          "path": "bami1/fold5/best.pth",
+          "size_bytes": 401194,
+          "sha256": "a7daacb500b8cdb56fee6de8f19dabb78e826dafbb009a7e658014226ae60a88"
+        },
+        {
+          "fold": 6,
+          "path": "bami1/fold6/best.pth",
+          "size_bytes": 401194,
+          "sha256": "25c59707bdcf22b44b26c19ce9a992773ded1dfdda84d104eee65a16e3f1519e"
+        },
+        {
+          "fold": 7,
+          "path": "bami1/fold7/best.pth",
+          "size_bytes": 401194,
+          "sha256": "4cca1e8206df7a15fc0d4cb6b3410b42c2d97528dd5e1926d17423927eb06926"
+        },
+        {
+          "fold": 8,
+          "path": "bami1/fold8/best.pth",
+          "size_bytes": 401194,
+          "sha256": "6a5afc1e0327a6441095cb0d26674fe775ab085d7e26bb33344eb39404c6a61e"
+        },
+        {
+          "fold": 9,
+          "path": "bami1/fold9/best.pth",
+          "size_bytes": 401194,
+          "sha256": "ed0f743da963fe89ac25a2c01b1a663b27f955dc153c221bd39dbfdfd48cdb37"
+        },
+        {
+          "fold": 10,
+          "path": "bami1/fold10/best.pth",
+          "size_bytes": 401194,
+          "sha256": "c4dd5f38d909c16f528a3835c2a93ad60e4ad6fda5d9f1a946f735245e556133"
+        },
+        {
+          "fold": 11,
+          "path": "bami1/fold11/best.pth",
+          "size_bytes": 401194,
+          "sha256": "54c995540e269c47281a315dbb7a9cf9dae85283613bb83a406e8441471b5a04"
+        },
+        {
+          "fold": 12,
+          "path": "bami1/fold12/best.pth",
+          "size_bytes": 401194,
+          "sha256": "0a469ad8a9db01a1737b35cfd77a6ccf403db9507a0bff15a3929ac4628f7d50"
+        },
+        {
+          "fold": 13,
+          "path": "bami1/fold13/best.pth",
+          "size_bytes": 401194,
+          "sha256": "74833d63bab78b939541ecfd445294ffb6aef5674b672bb038bc5332f8a082bb"
+        },
+        {
+          "fold": 14,
+          "path": "bami1/fold14/best.pth",
+          "size_bytes": 401194,
+          "sha256": "26337e89d847cfe05c52900329119e6006dd2f5753e04a8d81d7e5c1fd24c186"
+        },
+        {
+          "fold": 15,
+          "path": "bami1/fold15/best.pth",
+          "size_bytes": 401194,
+          "sha256": "e21ab710001346501853c0ab839a825af0ecd3f89c4654ecb35925ca9f610d85"
+        },
+        {
+          "fold": 16,
+          "path": "bami1/fold16/best.pth",
+          "size_bytes": 401194,
+          "sha256": "0d4e283de47a1b6357848fae4e4270f4c28d6ca514a837d5453bd5b1aa7201a0"
+        },
+        {
+          "fold": 17,
+          "path": "bami1/fold17/best.pth",
+          "size_bytes": 401194,
+          "sha256": "716dc694480978bfd78382e843236eaf6609d81c5dbaeda8a50475c7d279ed0e"
+        },
+        {
+          "fold": 18,
+          "path": "bami1/fold18/best.pth",
+          "size_bytes": 401194,
+          "sha256": "f8999baa97f6ee514bb6d50aed5e3748ae7ae4b6411f7bb10ce953ec51ccd8e8"
+        },
+        {
+          "fold": 19,
+          "path": "bami1/fold19/best.pth",
+          "size_bytes": 401194,
+          "sha256": "98b8af259a63cb1c7b97d6013ab002c3550420b93560eb036f276d097167edd8"
+        },
+        {
+          "fold": 20,
+          "path": "bami1/fold20/best.pth",
+          "size_bytes": 401194,
+          "sha256": "79ad6e4f2781ac98dfbb73655f4db6999ef82ed60df5b04ccf4adc2e3f6a8962"
+        },
+        {
+          "fold": 21,
+          "path": "bami1/fold21/best.pth",
+          "size_bytes": 401194,
+          "sha256": "833e7297befeca18120f67ca19df31f1e3c03236af9434ca6d72d70cca941013"
+        },
+        {
+          "fold": 22,
+          "path": "bami1/fold22/best.pth",
+          "size_bytes": 401194,
+          "sha256": "0b5ed16cb4857a0b8bb85e5089f169659a18a7a7392b93d38a5ce7ef3d64cb91"
+        },
+        {
+          "fold": 23,
+          "path": "bami1/fold23/best.pth",
+          "size_bytes": 401194,
+          "sha256": "617e966b0d6561a33b44f35b3e29555adc19d891d2c4a8c728f751603ba97970"
+        },
+        {
+          "fold": 24,
+          "path": "bami1/fold24/best.pth",
+          "size_bytes": 401194,
+          "sha256": "951f6daa43d08632df1e8cdaeaa99b60388de1cb15de44df9d8a19168bedc5c8"
+        }
+      ]
+    },
+    "bami2": {
+      "n_folds": 23,
+      "metrics": {
+        "raw": {
+          "config": {
+            "sigma_scale": 0.25,
+            "temp": 0.4
+          },
+          "mae_mean": 1.0333329154097515,
+          "mae_std": 0.5626495389769509,
+          "h5_mean": 0.9863283655622612
+        },
+        "sum": {
+          "config": {
+            "sigma_scale": 4.0,
+            "temp": 0.3
+          },
+          "mae_mean": 1.0368382386539294,
+          "mae_std": 0.535979743640025,
+          "h5_mean": 0.987067372829166
+        },
+        "vit": {
+          "config": {
+            "sigma_scale": 0.25,
+            "temp": 0.3
+          },
+          "mae_mean": 1.2645553091297979,
+          "mae_std": 0.25994650302464484,
+          "h5_mean": 0.9855893582953563
+        }
+      },
+      "per_fold_raw": [
+        {
+          "fold": 0,
+          "subject": "BAMI2_1",
+          "raw_mae": 0.8128422498703003,
+          "tail": 2
+        },
+        {
+          "fold": 1,
+          "subject": "BAMI2_10",
+          "raw_mae": 1.0752019882202148,
+          "tail": 2
+        },
+        {
+          "fold": 2,
+          "subject": "BAMI2_11",
+          "raw_mae": 0.9552156925201416,
+          "tail": 2
+        },
+        {
+          "fold": 3,
+          "subject": "BAMI2_12",
+          "raw_mae": 0.8271541595458984,
+          "tail": 2
+        },
+        {
+          "fold": 4,
+          "subject": "BAMI2_13",
+          "raw_mae": 0.8671295642852783,
+          "tail": 2
+        },
+        {
+          "fold": 5,
+          "subject": "BAMI2_14",
+          "raw_mae": 0.8227959275245667,
+          "tail": 2
+        },
+        {
+          "fold": 6,
+          "subject": "BAMI2_15",
+          "raw_mae": 1.1453505754470825,
+          "tail": 2
+        },
+        {
+          "fold": 7,
+          "subject": "BAMI2_16",
+          "raw_mae": 0.8284659385681152,
+          "tail": 2
+        },
+        {
+          "fold": 8,
+          "subject": "BAMI2_17",
+          "raw_mae": 0.8563976883888245,
+          "tail": 2
+        },
+        {
+          "fold": 9,
+          "subject": "BAMI2_18",
+          "raw_mae": 0.7550903558731079,
+          "tail": 2
+        },
+        {
+          "fold": 10,
+          "subject": "BAMI2_19",
+          "raw_mae": 0.718090295791626,
+          "tail": 2
+        },
+        {
+          "fold": 11,
+          "subject": "BAMI2_2",
+          "raw_mae": 0.9536190032958984,
+          "tail": 2
+        },
+        {
+          "fold": 12,
+          "subject": "BAMI2_20",
+          "raw_mae": 0.81694096326828,
+          "tail": 2
+        },
+        {
+          "fold": 13,
+          "subject": "BAMI2_21",
+          "raw_mae": 1.007949948310852,
+          "tail": 2
+        },
+        {
+          "fold": 14,
+          "subject": "BAMI2_22",
+          "raw_mae": 3.226755142211914,
+          "tail": 2
+        },
+        {
+          "fold": 15,
+          "subject": "BAMI2_23",
+          "raw_mae": 2.1759369373321533,
+          "tail": 2
+        },
+        {
+          "fold": 16,
+          "subject": "BAMI2_3",
+          "raw_mae": 0.7197922468185425,
+          "tail": 2
+        },
+        {
+          "fold": 17,
+          "subject": "BAMI2_4",
+          "raw_mae": 0.6321483850479126,
+          "tail": 2
+        },
+        {
+          "fold": 18,
+          "subject": "BAMI2_5",
+          "raw_mae": 0.8235271573066711,
+          "tail": 2
+        },
+        {
+          "fold": 19,
+          "subject": "BAMI2_6",
+          "raw_mae": 0.9424305558204651,
+          "tail": 2
+        },
+        {
+          "fold": 20,
+          "subject": "BAMI2_7",
+          "raw_mae": 0.9840006828308105,
+          "tail": 2
+        },
+        {
+          "fold": 21,
+          "subject": "BAMI2_8",
+          "raw_mae": 0.8199664950370789,
+          "tail": 2
+        },
+        {
+          "fold": 22,
+          "subject": "BAMI2_9",
+          "raw_mae": 0.999855101108551,
+          "tail": 2
+        }
+      ],
+      "files": [
+        {
+          "fold": 0,
+          "path": "bami2/fold0/best.pth",
+          "size_bytes": 401194,
+          "sha256": "3b50dfea272bd5ac3561dcb961d81efad0d9b204e96a073faf67d1a40afb58eb"
+        },
+        {
+          "fold": 1,
+          "path": "bami2/fold1/best.pth",
+          "size_bytes": 401194,
+          "sha256": "1989846239da1752eee7fb8125f131c4c22c61e1bc966d73c150a109bbc51612"
+        },
+        {
+          "fold": 2,
+          "path": "bami2/fold2/best.pth",
+          "size_bytes": 401194,
+          "sha256": "ed86fc31c25f39578a67ad49d9dc69b37775857e281a8dc5d24e50b91ab5138f"
+        },
+        {
+          "fold": 3,
+          "path": "bami2/fold3/best.pth",
+          "size_bytes": 401194,
+          "sha256": "d6dc0ba6b5850aacba8420e4feae33d92bc378cbe3980fd850d9297cb425d6a0"
+        },
+        {
+          "fold": 4,
+          "path": "bami2/fold4/best.pth",
+          "size_bytes": 401194,
+          "sha256": "4b644ee8ba008c1f09aa0baeb9bbca1bdd55f18b3272e27f6fb235623c6ef9ad"
+        },
+        {
+          "fold": 5,
+          "path": "bami2/fold5/best.pth",
+          "size_bytes": 401194,
+          "sha256": "884ac5be85fce0a2883b53cb86f8f76bb8accb5654b2267132071eca9deed657"
+        },
+        {
+          "fold": 6,
+          "path": "bami2/fold6/best.pth",
+          "size_bytes": 401194,
+          "sha256": "8a6a17249f0144309aa266b00257024526f01381217ac3c89fe356d98722d2ea"
+        },
+        {
+          "fold": 7,
+          "path": "bami2/fold7/best.pth",
+          "size_bytes": 401194,
+          "sha256": "8173516e041a859fdf6a89ac73c2a730d4a8cf96b2adc2932cfc71c35e25b832"
+        },
+        {
+          "fold": 8,
+          "path": "bami2/fold8/best.pth",
+          "size_bytes": 401194,
+          "sha256": "fc488f81450fb31b451dd763922f31c5af0819e69936fe3dae4551b1969bcef1"
+        },
+        {
+          "fold": 9,
+          "path": "bami2/fold9/best.pth",
+          "size_bytes": 401194,
+          "sha256": "d8d5d04da77be7a3863445cb6039d2fbf7ee143229ebe6814381921a11609f64"
+        },
+        {
+          "fold": 10,
+          "path": "bami2/fold10/best.pth",
+          "size_bytes": 401194,
+          "sha256": "199fab5c62c6168ddc9f1ed5fcd5d64da90b7dac74eb1ac97a6c526c43098564"
+        },
+        {
+          "fold": 11,
+          "path": "bami2/fold11/best.pth",
+          "size_bytes": 401194,
+          "sha256": "4137df03711839cdb4c31ec82dfe0f230f2ab1a763f8883c21a733f7dcfa42d3"
+        },
+        {
+          "fold": 12,
+          "path": "bami2/fold12/best.pth",
+          "size_bytes": 401194,
+          "sha256": "486f42efa8ecf86b9fe4b5a58854a86d745f9f71881c8599271158338dbbec3c"
+        },
+        {
+          "fold": 13,
+          "path": "bami2/fold13/best.pth",
+          "size_bytes": 401194,
+          "sha256": "63251690fab51be2bcd3d14af0bb4e0266d8e90e574e8cc8fa5c459cfb14aac6"
+        },
+        {
+          "fold": 14,
+          "path": "bami2/fold14/best.pth",
+          "size_bytes": 401194,
+          "sha256": "0d6149ab2e7e3a047bc22d16bf131281453968e6a6acbd1faf152a2afc946aff"
+        },
+        {
+          "fold": 15,
+          "path": "bami2/fold15/best.pth",
+          "size_bytes": 401194,
+          "sha256": "16b91be714d4b2358476be966cc59be5d397b118a93746de09f08097c4d414d8"
+        },
+        {
+          "fold": 16,
+          "path": "bami2/fold16/best.pth",
+          "size_bytes": 401194,
+          "sha256": "8ba734cf0b05221425b3d2d18a4164353384d5c84bae2403ba085f0c2cf220a5"
+        },
+        {
+          "fold": 17,
+          "path": "bami2/fold17/best.pth",
+          "size_bytes": 401194,
+          "sha256": "4c9d6b3b87a1aa1aa51f58863b3b85e315666406ca895e16ea2d4cd764df2abc"
+        },
+        {
+          "fold": 18,
+          "path": "bami2/fold18/best.pth",
+          "size_bytes": 401194,
+          "sha256": "c0160a4ebdde631268d0f78597df5325818e5e2f9a1a6d149006512c7b1d7643"
+        },
+        {
+          "fold": 19,
+          "path": "bami2/fold19/best.pth",
+          "size_bytes": 401194,
+          "sha256": "576353de67958f17c87a32850f85e5708e9fdb56cbf8e00848227ad2b37c1e7e"
+        },
+        {
+          "fold": 20,
+          "path": "bami2/fold20/best.pth",
+          "size_bytes": 401194,
+          "sha256": "a2754ee3d379f9b8413d0ba841e8ffb30e93e11114acc40ae7dc57a741a2b4bf"
+        },
+        {
+          "fold": 21,
+          "path": "bami2/fold21/best.pth",
+          "size_bytes": 401194,
+          "sha256": "40fd29b4b62750660bdf00e2d72fd10d8fab5464e7d856f474bedce39ccca3c3"
+        },
+        {
+          "fold": 22,
+          "path": "bami2/fold22/best.pth",
+          "size_bytes": 401194,
+          "sha256": "ffdd85006e873cd4bc7f1ea6466c7b226313b32f0ad3251e4eac3ccce895ad13"
+        }
+      ]
+    },
+    "ieee_train": {
+      "n_folds": 12,
+      "metrics": {
+        "raw": {
+          "config": {
+            "sigma_scale": 0.25,
+            "temp": 0.4
+          },
+          "mae_mean": 1.3838210205237071,
+          "mae_std": 2.0742363899368867,
+          "h5_mean": 0.9623902813812392
+        },
+        "sum": {
+          "config": {
+            "sigma_scale": 0.75,
+            "temp": 0.4
+          },
+          "mae_mean": 1.0943905214468639,
+          "mae_std": 0.6208083132898126,
+          "h5_mean": 0.9697256427985977
+        },
+        "vit": {
+          "config": {
+            "sigma_scale": 0.75,
+            "temp": 0.3
+          },
+          "mae_mean": 1.0872763345638912,
+          "mae_std": 0.3777706773246724,
+          "h5_mean": 0.9795512903996834
+        }
+      },
+      "per_fold_raw": [
+        {
+          "fold": 0,
+          "subject": "train_g00",
+          "raw_mae": 0.8423365950584412,
+          "tail": 2
+        },
+        {
+          "fold": 1,
+          "subject": "train_g01",
+          "raw_mae": 1.1753114461898804,
+          "tail": 2
+        },
+        {
+          "fold": 2,
+          "subject": "train_g02",
+          "raw_mae": 0.7353695631027222,
+          "tail": 2
+        },
+        {
+          "fold": 3,
+          "subject": "train_g03",
+          "raw_mae": 1.595001220703125,
+          "tail": 2
+        },
+        {
+          "fold": 4,
+          "subject": "train_g04",
+          "raw_mae": 0.5448779463768005,
+          "tail": 2
+        },
+        {
+          "fold": 5,
+          "subject": "train_g05",
+          "raw_mae": 1.0289808511734009,
+          "tail": 2
+        },
+        {
+          "fold": 6,
+          "subject": "train_g06",
+          "raw_mae": 0.47139570116996765,
+          "tail": 2
+        },
+        {
+          "fold": 7,
+          "subject": "train_g07",
+          "raw_mae": 0.6086902618408203,
+          "tail": 2
+        },
+        {
+          "fold": 8,
+          "subject": "train_g08",
+          "raw_mae": 0.38640090823173523,
+          "tail": 2
+        },
+        {
+          "fold": 9,
+          "subject": "train_g09",
+          "raw_mae": 7.879766941070557,
+          "tail": 2
+        },
+        {
+          "fold": 10,
+          "subject": "train_g10",
+          "raw_mae": 0.5144708156585693,
+          "tail": 2
+        },
+        {
+          "fold": 11,
+          "subject": "train_g11",
+          "raw_mae": 0.8232499957084656,
+          "tail": 2
+        }
+      ],
+      "files": [
+        {
+          "fold": 0,
+          "path": "ieee_train/fold0/best.pth",
+          "size_bytes": 401258,
+          "sha256": "4225f141df8ea01afaa2018db1b14aba2f25c535caa7350553bdaa13e05fd3b7"
+        },
+        {
+          "fold": 1,
+          "path": "ieee_train/fold1/best.pth",
+          "size_bytes": 401258,
+          "sha256": "161234d9476842f449d0029c63cfcfd110eb93bfeaa814528b133629afbb52d2"
+        },
+        {
+          "fold": 2,
+          "path": "ieee_train/fold2/best.pth",
+          "size_bytes": 401258,
+          "sha256": "c0ffd5ad03f57f7457c327bb580f5f535ba4edf33d4f980c6cafe5379118e4cc"
+        },
+        {
+          "fold": 3,
+          "path": "ieee_train/fold3/best.pth",
+          "size_bytes": 401258,
+          "sha256": "2aae32c633f680786f5ae4944dfee85aa7e58c51f82914ccf3862e69da2435f4"
+        },
+        {
+          "fold": 4,
+          "path": "ieee_train/fold4/best.pth",
+          "size_bytes": 401258,
+          "sha256": "c3dd8cdc8e655c443f0c034c37b77b7dcdcf6add6378af3de961c2364f5a8df8"
+        },
+        {
+          "fold": 5,
+          "path": "ieee_train/fold5/best.pth",
+          "size_bytes": 401258,
+          "sha256": "b9150699c884d0cb08000429b25a4394d0e3a69a1be9d729c65dd56b1219b89f"
+        },
+        {
+          "fold": 6,
+          "path": "ieee_train/fold6/best.pth",
+          "size_bytes": 401258,
+          "sha256": "acc2c87b99c30bde25e3b0d82fdbe6d6a5bf6685b78e20eb0c9249f5afe3eb24"
+        },
+        {
+          "fold": 7,
+          "path": "ieee_train/fold7/best.pth",
+          "size_bytes": 401258,
+          "sha256": "7378d87c0e9e7c5096ed1696a4e43f862684c01a31dbd9fc25142a52ee52954e"
+        },
+        {
+          "fold": 8,
+          "path": "ieee_train/fold8/best.pth",
+          "size_bytes": 401258,
+          "sha256": "671a55f6840b454a731f7ce67f6b8773f0c83d122a2d36335cccfcc1eec38307"
+        },
+        {
+          "fold": 9,
+          "path": "ieee_train/fold9/best.pth",
+          "size_bytes": 401258,
+          "sha256": "9702c115716eafe27bdb89ff88d1780ac1b95d1c5dc6b10e28cdc5924000a482"
+        },
+        {
+          "fold": 10,
+          "path": "ieee_train/fold10/best.pth",
+          "size_bytes": 401258,
+          "sha256": "93b2373d267df8fcdd4901a2fbb5b30c820a671710c3254310164a166adb1132"
+        },
+        {
+          "fold": 11,
+          "path": "ieee_train/fold11/best.pth",
+          "size_bytes": 401258,
+          "sha256": "4e76c11ce71a18f7590100981c030efe25171b3858f4d16d1e03d872f05b5902"
+        }
+      ]
+    },
+    "ieee_test": {
+      "n_folds": 10,
+      "metrics": {
+        "raw": {
+          "config": {
+            "sigma_scale": 0.25,
+            "temp": 0.3
+          },
+          "mae_mean": 3.9604744493961332,
+          "mae_std": 4.155353704614134,
+          "h5_mean": 0.8392057970706535
+        },
+        "sum": {
+          "config": {
+            "sigma_scale": 0.25,
+            "temp": 0.3
+          },
+          "mae_mean": 3.4957556188106538,
+          "mae_std": 3.578000997622963,
+          "h5_mean": 0.8391343794021161
+        },
+        "vit": {
+          "config": {
+            "distr": "laplace",
+            "sigma_scale": 0.5,
+            "temp": 0.75
+          },
+          "mae_mean": 2.995362913608551,
+          "mae_std": 3.784738240026733,
+          "h5_mean": 0.8780791449975274
+        }
+      },
+      "per_fold_raw": [
+        {
+          "fold": 0,
+          "subject": "test_g00",
+          "raw_mae": 12.252259254455566,
+          "tail": 2
+        },
+        {
+          "fold": 1,
+          "subject": "test_g01",
+          "raw_mae": 1.8727632761001587,
+          "tail": 2
+        },
+        {
+          "fold": 2,
+          "subject": "test_g02",
+          "raw_mae": 1.4539103507995605,
+          "tail": 2
+        },
+        {
+          "fold": 3,
+          "subject": "test_g03",
+          "raw_mae": 11.08852767944336,
+          "tail": 2
+        },
+        {
+          "fold": 4,
+          "subject": "test_g04",
+          "raw_mae": 2.1627674102783203,
+          "tail": 2
+        },
+        {
+          "fold": 5,
+          "subject": "test_g05",
+          "raw_mae": 3.3369719982147217,
+          "tail": 2
+        },
+        {
+          "fold": 6,
+          "subject": "test_g06",
+          "raw_mae": 3.4742660522460938,
+          "tail": 2
+        },
+        {
+          "fold": 7,
+          "subject": "test_g07",
+          "raw_mae": 1.496803879737854,
+          "tail": 2
+        },
+        {
+          "fold": 8,
+          "subject": "test_g08",
+          "raw_mae": 1.6783316135406494,
+          "tail": 2
+        },
+        {
+          "fold": 9,
+          "subject": "test_g09",
+          "raw_mae": 0.78814297914505,
+          "tail": 2
+        }
+      ],
+      "files": [
+        {
+          "fold": 0,
+          "path": "ieee_test/fold0/best.pth",
+          "size_bytes": 401258,
+          "sha256": "46de7fb051d40a77cd6462986debe0764e513929450130e1b3378e3c18eb5b68"
+        },
+        {
+          "fold": 1,
+          "path": "ieee_test/fold1/best.pth",
+          "size_bytes": 401258,
+          "sha256": "4704fd029849d80f4524dd7a2da5ca2d877167ea4261a468c5aa3ce1a3d94f66"
+        },
+        {
+          "fold": 2,
+          "path": "ieee_test/fold2/best.pth",
+          "size_bytes": 401258,
+          "sha256": "7aac77b5d3e3d625d7cbaf9c753fcd0f4af1b8d56fee1249b848e4c77ac9950d"
+        },
+        {
+          "fold": 3,
+          "path": "ieee_test/fold3/best.pth",
+          "size_bytes": 401258,
+          "sha256": "f932319dad542afe4987810902b58a9adadf1a4fdfb46104004e0ad1081cc5fd"
+        },
+        {
+          "fold": 4,
+          "path": "ieee_test/fold4/best.pth",
+          "size_bytes": 401258,
+          "sha256": "eadfec529fdd302c0401213f5d68d9f3ddc1c321f4eeadb3b2fd95bddd836dd4"
+        },
+        {
+          "fold": 5,
+          "path": "ieee_test/fold5/best.pth",
+          "size_bytes": 401258,
+          "sha256": "86751b6bf3f390f2182fbaabdcdd93bda466fb6363575fa36c672a7fc7fd84aa"
+        },
+        {
+          "fold": 6,
+          "path": "ieee_test/fold6/best.pth",
+          "size_bytes": 401258,
+          "sha256": "860d9b2fdf0d97c887019d6abee7556cc357ed01e00955e3c69318d4c161fdad"
+        },
+        {
+          "fold": 7,
+          "path": "ieee_test/fold7/best.pth",
+          "size_bytes": 401258,
+          "sha256": "e92d8284fa346ab1953e5e4b7d2ca68d3abf51c752727cd1a0328cf3bb07bf6c"
+        },
+        {
+          "fold": 8,
+          "path": "ieee_test/fold8/best.pth",
+          "size_bytes": 401258,
+          "sha256": "dcc288239182b12a544596bfd708f887441c4717c2d374e2eadfeed3820287ef"
+        },
+        {
+          "fold": 9,
+          "path": "ieee_test/fold9/best.pth",
+          "size_bytes": 401258,
+          "sha256": "549682ee210b1dbf102d70df2f0327be8f67af39f62083602fd66abcf92c14f5"
+        }
+      ]
+    }
+  }
+}

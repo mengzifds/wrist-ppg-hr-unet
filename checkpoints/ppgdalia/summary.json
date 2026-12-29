@@ -1,0 +1,141 @@
+{
+  "dataset": "ppgdalia",
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "methods": {
+    "raw": {
+      "config": {
+        "sigma_scale": 0.25,
+        "temp": 0.4
+      },
+      "mae_mean": 3.318799122174581,
+      "mae_std": 1.6197005670145843,
+      "h5_mean": 0.8340019268312452
+    },
+    "sum": {
+      "config": {
+        "sigma_scale": 0.5,
+        "temp": 0.3
+      },
+      "mae_mean": 3.158467745780945,
+      "mae_std": 1.4569949822052544,
+      "h5_mean": 0.8292334597362778
+    },
+    "vit": {
+      "config": {
+        "sigma_scale": 0.5,
+        "temp": 0.6
+      },
+      "mae_mean": 3.041819953918457,
+      "mae_std": 1.2769303606861735,
+      "h5_mean": 0.8359096177354012
+    }
+  },
+  "per_fold_raw": [
+    {
+      "fold": 0,
+      "subject": "S1",
+      "raw_mae": 3.3311119079589844,
+      "tail": 2
+    },
+    {
+      "fold": 1,
+      "subject": "S2",
+      "raw_mae": 3.326645851135254,
+      "tail": 2
+    },
+    {
+      "fold": 2,
+      "subject": "S3",
+      "raw_mae": 1.7899513244628906,
+      "tail": 2
+    },
+    {
+      "fold": 3,
+      "subject": "S4",
+      "raw_mae": 4.169690132141113,
+      "tail": 2
+    },
+    {
+      "fold": 4,
+      "subject": "S5",
+      "raw_mae": 5.513729095458984,
+      "tail": 2
+    },
+    {
+      "fold": 5,
+      "subject": "S6",
+      "raw_mae": 1.626215934753418,
+      "tail": 2
+    },
+    {
+      "fold": 6,
+      "subject": "S7",
+      "raw_mae": 1.769126057624817,
+      "tail": 2
+    },
+    {
+      "fold": 7,
+      "subject": "S8",
+      "raw_mae": 6.379455089569092,
+      "tail": 2
+    },
+    {
+      "fold": 8,
+      "subject": "S9",
+      "raw_mae": 5.463332653045654,
+      "tail": 2
+    },
+    {
+      "fold": 9,
+      "subject": "S10",
+      "raw_mae": 1.2263678312301636,
+      "tail": 2
+    },
+    {
+      "fold": 10,
+      "subject": "S11",
+      "raw_mae": 2.4839088916778564,
+      "tail": 2
+    },
+    {
+      "fold": 11,
+      "subject": "S12",
+      "raw_mae": 4.420424938201904,
+      "tail": 2
+    },
+    {
+      "fold": 12,
+      "subject": "S13",
+      "raw_mae": 1.925573468208313,
+      "tail": 2
+    },
+    {
+      "fold": 13,
+      "subject": "S14",
+      "raw_mae": 2.3577864170074463,
+      "tail": 2
+    },
+    {
+      "fold": 14,
+      "subject": "S15",
+      "raw_mae": 3.9986672401428223,
+      "tail": 2
+    }
+  ]
+}

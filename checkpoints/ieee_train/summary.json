@@ -1,0 +1,120 @@
+{
+  "dataset": "ieee_train",
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "methods": {
+    "raw": {
+      "config": {
+        "sigma_scale": 0.25,
+        "temp": 0.4
+      },
+      "mae_mean": 1.3838210205237071,
+      "mae_std": 2.0742363899368867,
+      "h5_mean": 0.9623902813812392
+    },
+    "sum": {
+      "config": {
+        "sigma_scale": 0.75,
+        "temp": 0.4
+      },
+      "mae_mean": 1.0943905214468639,
+      "mae_std": 0.6208083132898126,
+      "h5_mean": 0.9697256427985977
+    },
+    "vit": {
+      "config": {
+        "sigma_scale": 0.75,
+        "temp": 0.3
+      },
+      "mae_mean": 1.0872763345638912,
+      "mae_std": 0.3777706773246724,
+      "h5_mean": 0.9795512903996834
+    }
+  },
+  "per_fold_raw": [
+    {
+      "fold": 0,
+      "subject": "train_g00",
+      "raw_mae": 0.8423365950584412,
+      "tail": 2
+    },
+    {
+      "fold": 1,
+      "subject": "train_g01",
+      "raw_mae": 1.1753114461898804,
+      "tail": 2
+    },
+    {
+      "fold": 2,
+      "subject": "train_g02",
+      "raw_mae": 0.7353695631027222,
+      "tail": 2
+    },
+    {
+      "fold": 3,
+      "subject": "train_g03",
+      "raw_mae": 1.595001220703125,
+      "tail": 2
+    },
+    {
+      "fold": 4,
+      "subject": "train_g04",
+      "raw_mae": 0.5448779463768005,
+      "tail": 2
+    },
+    {
+      "fold": 5,
+      "subject": "train_g05",
+      "raw_mae": 1.0289808511734009,
+      "tail": 2
+    },
+    {
+      "fold": 6,
+      "subject": "train_g06",
+      "raw_mae": 0.47139570116996765,
+      "tail": 2
+    },
+    {
+      "fold": 7,
+      "subject": "train_g07",
+      "raw_mae": 0.6086902618408203,
+      "tail": 2
+    },
+    {
+      "fold": 8,
+      "subject": "train_g08",
+      "raw_mae": 0.38640090823173523,
+      "tail": 2
+    },
+    {
+      "fold": 9,
+      "subject": "train_g09",
+      "raw_mae": 7.879766941070557,
+      "tail": 2
+    },
+    {
+      "fold": 10,
+      "subject": "train_g10",
+      "raw_mae": 0.5144708156585693,
+      "tail": 2
+    },
+    {
+      "fold": 11,
+      "subject": "train_g11",
+      "raw_mae": 0.8232499957084656,
+      "tail": 2
+    }
+  ]
+}

@@ -6,6 +6,26 @@ expected-HR decoding without HMM. The reported model is the final
 Teacher → Hybrid warm-start pipeline (Stage 1 full-context teacher, Stage 2
 hybrid warm-start with two-phase fine-tuning).
 
+## Retrained verification of the released code and checkpoints (2026-12-30)
+
+Fresh retraining of all released fold models with `train_eval.py` produced
+the following metrics. The final weights are stored under `checkpoints/`
+with SHA-256 hashes in `checkpoints/manifest.json`.
+
+| Dataset | Folds | Raw | Sum | Viterbi |
+|---|---:|---:|---:|---:|
+| PPG-DaLiA | 15 | 3.319 | 3.158 | 3.042 |
+| WESAD | 15 | 4.228 | 4.254 | 4.264 |
+| BAMI-1 | 25 | 1.809 | 1.810 | 1.853 |
+| BAMI-2 | 23 | 1.033 | 1.037 | 1.265 |
+| IEEE train | 12 | 1.384 | 1.094 | 1.087 |
+| IEEE test | 10 | 3.960 | 3.496 | 2.995 |
+
+The tables below are the reference paper-run numbers. Fresh retraining gives
+slightly different values on some datasets due to stochastic initialization
+and training; IEEE train/test verification used the original fold-group
+splits to match the original training protocol.
+
 ## PPG-DaLiA (15-fold LOSO)
 
 | Method | Raw | Sum | Viterbi |
