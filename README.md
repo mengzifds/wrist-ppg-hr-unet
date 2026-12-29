@@ -111,7 +111,7 @@ RESULTS.md                        Full public-only results
    correction, LMS/RLS/fuse features):
    ```bash
    python -m src.preprocessing --zip data/ppgdalia/data.zip \
-     --out data/ppgdalia/npz_shift_orig
+     --out data/public_ppg_dalia/npz_shift_orig
    ```
 3. Build 80-bin 2 s datasets and auxiliary features:
    ```bash
