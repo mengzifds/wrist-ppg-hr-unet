@@ -1,4 +1,4 @@
-"""Feature extraction for PPG-DaLiA in the 25 Hz per-second model format.
+"""PPG-DaLiA raw-zip preprocessing into 25 Hz per-second feature chunks.
 
 Input : PPG_FieldStudy/SX/SX.pkl (from the UCI PPG-DaLiA archive)
         wrist BVP 64 Hz, wrist ACC 32 Hz, ECG-derived 8 s-window HR labels

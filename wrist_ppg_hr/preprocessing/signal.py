@@ -1,6 +1,6 @@
-"""Small preprocessing helpers used by the public-data builders."""
+"""Signal-processing helpers shared by public-data builders."""
 import numpy as np
-from scipy.signal import butter, filtfilt
+from scipy.signal import butter, filtfilt, lfilter
 
 
 def _bandpass(x, fs, lo, hi, order=2):
@@ -15,8 +15,7 @@ def _highpass(x, fs, lo, order=2):
 
 def _agc(x, fs, tau=1.0):
     alpha = float(np.exp(-1.0 / (fs * tau)))
-    env = __import__("scipy.signal", fromlist=["lfilter"]).lfilter(
-        [alpha], [1.0, -(1.0 - alpha)], x ** 2, axis=0)
+    env = lfilter([alpha], [1.0, -(1.0 - alpha)], x ** 2, axis=0)
     return x / np.sqrt(np.maximum(env, 1e-6))
 
 
@@ -28,7 +27,7 @@ def _fit_std(x, target, clip):
 
 
 def input_from_history(x, n):
-    # x: (T, C) -> (T-n+1, n*C)
+    """x: (T, C) -> (T-n+1, n*C)."""
     T, C = x.shape
     out = np.empty((T - n + 1, n * C), dtype=x.dtype)
     for i in range(T - n + 1):
@@ -37,6 +36,7 @@ def input_from_history(x, n):
 
 
 def lms_25hz_parameter(ppg_agc, acc_agc, num_point=12, miu=0.002, acc_shift=0):
+    """Causal LMS adaptive cancellation used to derive ``ppg_lms``/``ppg_rls``."""
     if acc_shift != 0:
         if acc_shift > 0:
             acc_agc = acc_agc[acc_shift:, :]
@@ -57,5 +57,12 @@ def lms_25hz_parameter(ppg_agc, acc_agc, num_point=12, miu=0.002, acc_shift=0):
         ppg_clean[i] = e
     if acc_shift or num_point > 1:
         ppg_clean = np.concatenate(
-            [ppg_clean, np.zeros((abs(acc_shift) + num_point - 1, n_ch))], axis=0)
+            [ppg_clean, np.zeros((abs(acc_shift) + num_point - 1, n_ch))], axis=0
+        )
     return ppg_clean
+
+
+def bp4(x):
+    """0.4--4 Hz band-pass on 25 Hz ACC data (channel axis 0)."""
+    b, a = butter(4, [0.4 / 12.5, 4.0 / 12.5], btype="band")
+    return lfilter(b, a, x, axis=0)

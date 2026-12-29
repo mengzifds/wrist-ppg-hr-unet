@@ -2,7 +2,7 @@
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from .freq_tf_unet import FreqUNet
+from .spectral_unet import FreqUNet
 
 
 class CausalConv1d(nn.Module):

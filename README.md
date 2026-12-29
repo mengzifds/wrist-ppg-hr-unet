@@ -1,149 +1,389 @@
-# Causal Spectral-Temporal Hybrid U-Net for Wrist PPG Heart Rate Estimation
+# Teacher-to-Hybrid Warm-Start for Wrist PPG Heart Rate Estimation
 
-Public-data research code for the **Teacher → Hybrid** PPG/ACC heart-rate
-estimation pipeline described in the accompanying paper. All experiments use
-public datasets only (PPG-DaLiA, WESAD, BAMI-1, BAMI-2 and IEEE SPC 2015).
-No private or company data are included.
+Public-data research code for the **Teacher → Hybrid warm-start** algorithm
+described in the accompanying paper. The repository contains only the final
+Teacher → Hybrid pipeline (full-context 2 s spectral teacher, hybrid
+spectral + continuous causal waveform branch, two-phase warm-start training,
+and HMM evaluation). All experiments use public datasets only — PPG-DaLiA,
+WESAD, BAMI-1, BAMI-2 and IEEE SPC 2015. No private or company data are
+included.
 
 ## Method summary
 
-The hybrid model combines:
+1. **Stage 1 — full-context spectral teacher.** An 80-bin (2.5 bpm) frequency
+   U-Net (base 16, max 32, depth 4, WindowGroupNorm-40, bottleneck LSTM-16)
+   produces per-frame HR distributions over 80 bins (35–232.5 bpm). On
+   PPG-DaLiA it is trained directly on 2 s frames; on WESAD the released
+   recipe trains a base U-Net without bottleneck LSTM and distills it into the
+   LSTM-16 teacher; on BAMI/IEEE the LSTM-16 teacher is trained directly.
+2. **Stage 2 — Teacher → Hybrid warm-start.** A continuous time-domain branch
+   (causal 25 Hz → 5 Hz CNN + LSTM-64) consumes the `ppg_fuse`/BVP waveform,
+   raw ACC activity, six label-free spectral-quality features, and a
+   projection of the spectral probability vector. The hybrid model is
+   initialized from the teacher spectral weights:
+   - **Phase 1:** freeze the spectral branch and train the continuous branch +
+     residual logit fusion with Gaussian soft-label CE ($\sigma=2.5$ bpm) and
+     0.2 L1.
+   - **Phase 2:** unfreeze all parameters and jointly fine-tune with low LR:
+     hybrid soft loss + 0.5 auxiliary spectral loss + 1.0 KL distillation
+     against the full-context teacher (temperature 1.0).
+3. **Stage 3 — evaluation.** Per-frame 80-bin probability maps are evaluated
+   raw (softmax expectation), with online sum-product filtering, and with
+   offline Viterbi decoding using an HMM transition prior fitted on training
+   HR labels.
 
-1. **Spectral branch** – an 80-bin (2.5 bpm) frequency U-Net (base 16, max 32,
-   depth 4, WindowGroupNorm-40, bottleneck LSTM-16) producing per-frame
-   distributions over 80 HR bins (35–232.5 bpm).
-2. **Continuous time-domain branch** – a causal CNN (25 Hz → 5 Hz, dilated
-   convolutions) followed by an LSTM operating on the 2 s frame grid. It
-   consumes a `ppg_fuse`/BVP waveform, raw ACC activity, six label-free
-   spectral-quality features, and a projection of the spectral probability
-   vector.
-3. **Teacher → Hybrid training** – a full-context 2 s LSTM-16 spectral teacher
-   is trained first; the hybrid model is warm-started from it, then
-   fine-tuned in two stages: (i) frozen spectral branch, train the continuous
-   branch; (ii) low-lr joint fine-tuning with teacher KL regularization.
-4. **Optional fixed-lookahead/causal streaming inference** – the spectral
-   branch can be configured as a causal U-Net (`causal=True` or
-   `limited_lookahead=D`), making the full pipeline causal/streaming with
-   fixed latency and per-second compute far below BeliefPPG.
+The continuous waveform branch is causal and stateful across 2 s steps. The
+full-context teacher spectral branch is used for the main accuracy result;
+for streaming deployment the spectral branch supports fixed-lookahead/causal
+configurations. The hybrid model has 91,825 parameters (vs BeliefPPG's
+132,962) and 0.427 MFLOPs/s (vs 12.39 MFLOPs/s for BeliefPPG).
 
 ## Public results (MAE, bpm)
 
-All numbers are from public datasets; private local data are not included.
+All numbers are from public datasets only; private local data are not
+included. Raw = softmax expectation; Sum = online sum-product; Vit = Viterbi.
 
 | Dataset | Method | Raw | Sum-product | Viterbi |
 |---|---|---:|---:|---:|
 | PPG-DaLiA (15-fold LOSO) | BeliefPPG paper | – | 3.57 | 3.18 |
 | | BeliefPPG retrained | – | 3.941 | 3.525 |
-| | Full-context teacher | 3.370 | 3.189 | 3.103 |
-| | **Teacher → hybrid** | **3.106** | **2.955** | **2.979** |
+| | **Teacher → Hybrid (this work)** | **3.106** | **2.955** | **2.979** |
 | WESAD (15-fold LOSO) | BeliefPPG paper | – | 4.28 | 4.02 |
 | | BeliefPPG retrained | – | 4.209 | 3.848 |
-| | Full-context teacher | 4.357 | 4.355 | 4.439 |
-| | **Teacher → hybrid** | **4.176** | 4.241 | 4.221 |
+| | **Teacher → Hybrid (this work)** | **4.176** | **4.241** | **4.221** |
 | BAMI-1 (25-fold LOSO) | BeliefPPG paper | – | 2.00 | 2.12 |
-| | **Hybrid from scratch** | **1.769** | **1.736** | 1.843 |
-| | Teacher → hybrid | 1.804 | 1.774 | **1.842** |
+| | **Teacher → Hybrid (this work)** | 1.804 | 1.774 | **1.842** |
 | BAMI-2 (23-fold LOSO) | BeliefPPG paper | – | 1.48 | 1.46 |
-| | **Teacher → hybrid** | **0.998** | **1.001** | **1.229** |
+| | **Teacher → Hybrid (this work)** | **0.998** | **1.001** | **1.229** |
 | IEEE train (12-fold LOSO) | BeliefPPG paper | 1.75 | – | 1.47 |
-| | **Teacher → hybrid** | 1.377 | **1.091** | **1.089** |
+| | **Teacher → Hybrid (this work)** | 1.377 | **1.091** | **1.089** |
 | IEEE test (10-fold LOSO) | BeliefPPG paper | 3.78 | – | 3.06 |
-| | **Teacher → hybrid** | **3.981** | **3.514** | 3.015 |
+| | **Teacher → Hybrid (this work)** | **3.981** | **3.514** | 3.015 |
 
-## Causal inference and per-second compute
+See `RESULTS.md` for the complete public-only table and notes.
 
-BeliefPPG uses a 20 s local sliding window and is causal for its online
-sum-product mode, but it repeatedly evaluates a 7×64×2 spectral attention
-branch plus a 20 s raw-BVP CNN-LSTM, measured at **12.39 MFLOPs/s** with
-132,962 parameters.
+## Install
 
-Our model is much smaller and cheaper:
+```bash
+pip install -r requirements.txt
+# or install as an editable package
+pip install -e .
+```
 
-| Model | Params | Output rate | Compute per output step | Per-second compute |
-|---|---:|---:|---:|---:|
-| BeliefPPG official | 132,962 | 2 s/step | ~24.8 MFLOPs/2 s | **12.39 MFLOPs/s** |
-| Hybrid (55-spec + continuous branch; WESAD 3ch) | 91,825 | 2 s/step | 0.853 MFLOPs/2 s | **0.427 MFLOPs/s** |
-| 2 s limited D=2 spectral U-Net (public) | 32,513 | 2 s/step | 0.493 MFLOPs/2 s | **0.246 MFLOPs/s** |
-| Causal strict current-time U-Net (public) | ~32k | 1 s/step | 0.49 MFLOPs/s | **0.49 MFLOPs/s** |
-| Causal target-delay D=5 U-Net (public) | ~32k | 1 s/step | 0.49 MFLOPs/s | **0.49 MFLOPs/s** |
-
-Thus the streaming/causal configuration is **~25–50× cheaper per second**
-than BeliefPPG at comparable/lower parameter count. The continuous branch is
-causal and stateful (LSTM state carries across 2 s steps; causal dilated CNN);
-the spectral U-Net can be run in causal or finite-lookahead mode. The best
-full-context teacher→hybrid variant uses offline full-session context and is
-reported separately as an accuracy upper bound.
+Requirements: Python >= 3.9, `numpy`, `scipy`, `torch`. A CUDA GPU is
+recommended for full training; the code automatically falls back to CPU with
+`--device auto` or `--device cpu`.
 
 ## Repository layout
 
 ```
-src/
-  freq_tf_unet.py                 spectral 80-bin U-Net (causal/limited/full modes)
-  hybrid_model.py                 continuous BVP CNN-LSTM branch + fusion
-  freq_hmm.py                     HMM prior fitting, sum-product/Viterbi decoding
-  preprocess_utils.py             bandpass/AGC/LMS helpers
-  build_public_hybrid_aug.py      PPG-DaLiA hybrid data + time-domain augmentation
-  build_bami_80bin_2s.py          BAMI raw MAT parser
-  build_bami_hybrid_aug.py        BAMI hybrid data + augmentation
-  build_ieee_hybrid_aug.py        IEEE .ts parser + hybrid data
-  build_wesad_80bin_2s.py         WESAD spectra builder
-  build_wesad_time_branch_aux.py  WESAD BVP/activity/quality aux builder
-  build_wesad_aug_time_stretch.py WESAD time-domain speed perturbation
-  preprocessing.py                PPG-DaLiA wrist BVP/ACC feature extraction
-  train_spectral_teacher_generic.py
-  train_hybrid_generic_loso.py
-  train_hybrid_generic_warmdistill.py
-  eval_hybrid_generic_hmm.py
-  train_hybrid_public_warmdistill.py
-  train_wesad_fullteacher_hybrid.py
-  eval_wesad_hybrid_hmm.py
-RESULTS.md                        Full public-only results
+wrist_ppg_hr/
+  config.py                  shared HR grid / augmentation constants
+  model/
+    spectral_unet.py         80-bin frequency U-Net (teacher model)
+    hybrid.py                continuous causal waveform branch + fusion
+    losses.py                soft CE and KL distillation
+    hmm.py                   HMM prior fitting, sum-product, Viterbi
+  preprocessing/
+    ppgdalia.py              raw PPG-DaLiA zip -> 25 Hz feature chunks
+    features.py              80-bin spectra, STFT, quality features, labels
+    signal.py                bandpass/AGC/LMS helpers
+  datasets/
+    registry.py              dataset paths, folds, and recipe defaults
+    loader.py                precomputed feature loading
+    ppgdalia.py bami.py wesad.py ieee.py   public builders
+    folds.py                 cyclic LoSO fold generation
+  train/
+    teacher.py               Stage 1 teacher training (direct/distill)
+    hybrid.py                Stage 2 Teacher -> Hybrid warm-start
+    common.py                batching/evaluation/model construction
+  eval/
+    hmm_eval.py              Stage 3 HMM decoding sweep
+  inference/
+    inference.py             checkpoint loading + inference API
+  util/
+    common.py metrics.py     checkpoint/device helpers and metrics
+prepare_data.py              public dataset builders CLI
+train_eval.py                teacher / hybrid / eval CLI
+infer_hr.py                  inference CLI on precomputed features
+tests/test_pipeline.py       synthetic end-to-end and builder tests
+RESULTS.md                   public-only results
 ```
 
-## Reproducing PPG-DaLiA
+## Datasets and preprocessing
 
-1. Download PPG-DaLiA from UCI
-   (`https://archive.ics.uci.edu/static/public/495/ppg+dalia.zip`) and
-   extract `PPG_FieldStudy/SX/SX.pkl`.
-2. Run the public feature preprocessing (25 Hz, 1.1875 s ACC timing
-   correction, LMS/RLS/fuse features):
-   ```bash
-   python -m src.preprocessing --zip data/ppgdalia/data.zip \
-     --out data/public_ppg_dalia/npz_shift_orig
-   ```
-3. Build 80-bin 2 s datasets and auxiliary features:
-   ```bash
-   python -m src.build_public_hybrid_aug --workers 4
-   ```
-4. Train the full-context 2 s LSTM16 teacher (per fold) and the hybrid
-   warm-start model:
-   ```bash
-   python -m src.train_spectral_teacher_generic --dataset public \
-     --out-root runs/teacher_public --steps 2000 --aug-prob 0.5
-   python -m src.train_hybrid_public_warmdistill \
-     --student-root runs/teacher_public --out-root runs/hybrid_public \
-     --teacher-root runs/teacher_public --teacher-layout new \
-     --teacher-lstm --teacher-limited 0 --p1-steps 1500 --p2-steps 1500
-   python -m src.eval_hybrid_generic_hmm --dataset public \
-     --ckpt-dir runs/hybrid_public
-   ```
-   Exact fold-specific commands and fixed-latency baselines are documented in
-   `RESULTS.md`.
+All raw datasets are public. The builders write the processed layout expected
+by training and evaluation:
+
+* PPG-DaLiA / BAMI / IEEE:
+  `freq/full/<subject>.npz`, `freq/aug_time_s*/<subject>.npz`,
+  `aux/orig/<subject>.npz`, `aux/aug_time_s*/<subject>.npz` (with
+  `bami1`/`bami2` or `train`/`test` subdirectories for BAMI/IEEE).
+* WESAD:
+  `wesad/<subject>.npz`, `aug_time_s*/wesad/<subject>.npz`,
+  `aux_time/orig/wesad/<subject>.npz`,
+  `aux_time/aug_time_s*/wesad/<subject>.npz`.
+
+Each builder also writes its LoSO fold JSON inside the dataset root (BAMI
+writes `bami{1,2}_folds.json` next to `hybrid_rls/`).
+
+### PPG-DaLiA
+
+Download the UCI archive (`ppg_dalia.zip`) and run:
+
+```bash
+python prepare_data.py ppgdalia \
+  --zip /path/to/ppg_dalia.zip \
+  --npz-dir data/public_ppg_dalia/npz_shift_orig \
+  --out-root data/public_ppg_dalia/hybrid_80bin_2s \
+  --workers 4
+```
+
+The final PPG-DaLiA Teacher → Hybrid recipe uses original sequences only; add
+`--factors none` to skip writing the optional 25 speed-perturbed copies.
+
+### BAMI-1 / BAMI-2
+
+Download the public BAMI MAT files into
+`data/public_other_download/BAMI/BAMI-{1,2}/*.mat`, then run:
+
+```bash
+python prepare_data.py bami \
+  --raw-root data/public_other_download/BAMI \
+  --out-root data/data_freq_bami_80bin_2s/hybrid_rls \
+  --datasets 1,2 --workers 4
+```
+
+BAMI inputs are derived `[ppg_rls, ppg_fuse, ppg_lms, acc]` 80-bin spectra
+from raw 50 Hz MAT recordings (LMS k=12/k=24, mu=1e-4).
+
+### WESAD
+
+Download the public WESAD archive and extract `WESAD/S*/S*.pkl`, then run:
+
+```bash
+python prepare_data.py wesad \
+  --raw-root data/public_other_download/wesad_extract/WESAD \
+  --out-root data/data_freq_wesad_80bin_2s \
+  --workers 4
+```
+
+WESAD has no official GeneratedLabels in the public archive, so HR labels are
+derived from chest ECG with the documented Pan-Tompkins-style detector. The
+final WESAD Teacher → Hybrid recipe uses original sequences only; `--factors
+none` skips optional augmented copies.
+
+### IEEE SPC 2015
+
+Place `IEEEPPG_TRAIN.ts` and `IEEEPPG_TEST.ts` (Zenodo TROIKA format) under
+`data/ieeeppg/`, then run:
+
+```bash
+python prepare_data.py ieee \
+  --raw-dir data/ieeeppg \
+  --out-root data/ieeeppg/hybrid_80bin_2s \
+  --workers 4
+```
+
+The builder parses 5-channel × 1000-sample rows (125 Hz, 8 s windows, 2 s
+stride), groups contiguous recordings into 12 train and 10 test sequences,
+and writes both `folds_train_loso.json` and `folds_test_loso.json`.
+
+## Training and inference
+
+`train_eval.py` exposes the exact three-stage pipeline. Pass
+`--data-root` if the processed dataset is not under the default `data/`
+location. `--folds 0` runs one fold for a quick check; omit `--folds` to run
+all folds. Existing `fold<k>/best.pth` checkpoints are skipped unless
+`--overwrite` is passed.
+
+### 1. PPG-DaLiA (15-fold LOSO)
+
+```bash
+python train_eval.py teacher \
+  --dataset ppgdalia \
+  --data-root data/public_ppg_dalia/hybrid_80bin_2s \
+  --out-dir runs/teacher_ppgdalia \
+  --teacher-mode direct --steps 2000 --aug-prob 0
+
+python train_eval.py hybrid \
+  --dataset ppgdalia \
+  --data-root data/public_ppg_dalia/hybrid_80bin_2s \
+  --teacher-dir runs/teacher_ppgdalia \
+  --out-dir runs/hybrid_ppgdalia \
+  --p1-steps 1500 --p2-steps 1500 --aug-prob 0
+
+python train_eval.py eval \
+  --dataset ppgdalia \
+  --data-root data/public_ppg_dalia/hybrid_80bin_2s \
+  --ckpt-dir runs/hybrid_ppgdalia
+```
+
+### 2. WESAD (15-fold LOSO, teacher distill mode)
+
+```bash
+python train_eval.py teacher \
+  --dataset wesad \
+  --data-root data/data_freq_wesad_80bin_2s \
+  --out-dir runs/teacher_wesad \
+  --teacher-mode distill --base-steps 1500 --steps 1500
+
+python train_eval.py hybrid \
+  --dataset wesad \
+  --data-root data/data_freq_wesad_80bin_2s \
+  --teacher-dir runs/teacher_wesad \
+  --out-dir runs/hybrid_wesad \
+  --p1-steps 1500 --p2-steps 1500
+
+python train_eval.py eval \
+  --dataset wesad \
+  --data-root data/data_freq_wesad_80bin_2s \
+  --ckpt-dir runs/hybrid_wesad
+```
+
+### 3. BAMI-1 / BAMI-2 (LoSO)
+
+```bash
+# BAMI-1 (use dataset bami2 for BAMI-2)
+python train_eval.py teacher \
+  --dataset bami1 \
+  --data-root data/data_freq_bami_80bin_2s/hybrid_rls \
+  --out-dir runs/teacher_bami1 \
+  --teacher-mode direct --steps 2000 --aug-prob 0.5
+
+python train_eval.py hybrid \
+  --dataset bami1 \
+  --data-root data/data_freq_bami_80bin_2s/hybrid_rls \
+  --teacher-dir runs/teacher_bami1 \
+  --out-dir runs/hybrid_bami1 \
+  --p1-steps 1000 --p2-steps 1000 --aug-prob 0.5
+
+python train_eval.py eval \
+  --dataset bami1 \
+  --data-root data/data_freq_bami_80bin_2s/hybrid_rls \
+  --ckpt-dir runs/hybrid_bami1
+```
+
+### 4. IEEE train / test
+
+```bash
+# IEEE train (dataset ieee_train); use ieee_test for the held-out test split.
+python train_eval.py teacher \
+  --dataset ieee_train \
+  --data-root data/ieeeppg/hybrid_80bin_2s \
+  --out-dir runs/teacher_ieee_train \
+  --teacher-mode direct --steps 2000 --aug-prob 0.5
+
+python train_eval.py hybrid \
+  --dataset ieee_train \
+  --data-root data/ieeeppg/hybrid_80bin_2s \
+  --teacher-dir runs/teacher_ieee_train \
+  --out-dir runs/hybrid_ieee_train \
+  --p1-steps 1000 --p2-steps 1000 --aug-prob 0.5
+
+python train_eval.py eval \
+  --dataset ieee_train \
+  --data-root data/ieeeppg/hybrid_80bin_2s \
+  --ckpt-dir runs/hybrid_ieee_train
+```
+
+### Exact recipe defaults
+
+The table below is encoded in `wrist_ppg_hr/datasets/registry.py` and can be
+overridden by the corresponding CLI flags.
+
+| Dataset | Teacher | Teacher steps | Hybrid phase 1/2 | Aug prob (teacher/hybrid) | Spectral lookahead | Eval tail guard |
+|---|---|---:|---:|---:|---:|---:|
+| PPG-DaLiA | direct LSTM-16 | 2000 | 1500 / 1500 | 0.0 / 0.0 | 0 (full context) | 2 |
+| WESAD | base→LSTM-16 distill | 1500+1500 | 1500 / 1500 | 0.0 / 0.0 | 0 | 0 |
+| BAMI-1/2 | direct LSTM-16 | 2000 | 1000 / 1000 | 0.5 / 0.5 | 0 | 2 |
+| IEEE train/test | direct LSTM-16 | 2000 | 1000 / 1000 | 0.5 / 0.5 | 0 | 2 |
+
+Teacher supervision excludes 2 trailing frames on PPG-DaLiA/BAMI/IEEE and 0
+on WESAD in the distill recipe; hybrid phase training uses the dataset recipe
+guard shown in `registry.py`. Dense augmentation uses 25 whole-signal
+time-domain stretch/compress factors (10 in `[0.7, 0.9]`, 15 in
+`[1.1, 1.3]`) with synchronous HR scaling and recomputed spectra/aux
+features. On datasets with `aug_prob=0.5`, augmented versions are drawn in
+addition to the original sequence.
+
+### Checkpoints and logs
+
+Each stage writes:
+
+* `fold<k>/best.pth`: model state dict, model config, training args, step,
+  validation MAE. The config contains `model_type`, channel counts,
+  `wave_shift`, `eval_tail_frames`, and training guards.
+* Teacher distill additionally writes `fold<k>/base_teacher_best.pth`.
+* `config.json` at the output root with the resolved model configuration.
+* Eval writes `hmm_sweep.csv`, `summary.json`, and cached logits under
+  `logits_cache/fold<k>.npy`.
+
+### Inference quick start
+
+`infer_hr.py` runs a trained hybrid checkpoint on precomputed features:
+
+```bash
+python infer_hr.py \
+  --checkpoint runs/hybrid_ppgdalia/fold0/best.pth \
+  --freq-npz data/public_ppg_dalia/hybrid_80bin_2s/freq/full/S1.npz \
+  --aux-npz  data/public_ppg_dalia/hybrid_80bin_2s/aux/orig/S1.npz \
+  --out-csv predictions.csv
+```
+
+Python API:
+
+```python
+from wrist_ppg_hr import HybridHRPredictor, infer_hr
+
+predictor = HybridHRPredictor.from_checkpoint(
+    "runs/hybrid_ppgdalia/fold0/best.pth", device="cpu"
+)
+out = predictor.predict_npz("freq.npz", "aux.npz")
+hr_bpm = out["hr_bpm"]
+```
+
+For HMM decoding pass training HR arrays to `infer_hr(..., decoding="sum" |
+"viterbi", prior_labels=[...])`.
+
+## Validation status
+
+Validated in this release:
+
+* `python -m unittest discover -s tests -v` — 9 tests pass, including:
+  * synthetic end-to-end Teacher → Hybrid training/evaluation for PPG-DaLiA,
+    WESAD (distill teacher), BAMI-1 and IEEE-train layouts;
+  * synthetic raw builders for BAMI MAT, WESAD pickle, IEEE `.ts`, and
+    PPG-DaLiA hybrid chunks;
+  * checkpoint loading and inference API/CLI, HMM decoders and model shapes.
+* PPG-DaLiA builder output was compared against the original processed data
+  for subject S1: `fd`, `motion`, `wave`, `activity` match to floating-point
+  rounding.
+* A real PPG-DaLiA fold-0 smoke run (1 teacher step + 1 phase-1 + 1 phase-2
+  step on CUDA, crop 8) and inference completed successfully.
+* A real BAMI-1 raw MAT builder run completed successfully; WESAD and IEEE
+  raw builders were validated on synthetic raw files in the unit tests.
+
+Full 15/25/12/10-fold paper training is GPU-time intensive and is not rerun
+by the unit tests; the commands and exact defaults above match the released
+code paths.
 
 ## Notes and caveats
 
-- WESAD official zip does not include GeneratedLabels; our evaluation uses
+* WESAD official zip does not include GeneratedLabels; our evaluation uses
   ECG Pan-Tompkins-derived labels (same labels for BeliefPPG retraining and
   our models).
-- IEEE test has strong HR/domain shift between train and test subjects
-  (train means 121–161 bpm; several test subjects 75–90 bpm).
-- BAMI hybrid inputs use derived `[ppg_rls, ppg_fuse, ppg_lms, acc]` spectra
-  from the public raw MAT files.
-- No private company dataset, private result, or credential file is included.
+* IEEE test has strong HR/domain shift between train subjects (mean
+  121–161 bpm) and several test subjects (75–90 bpm).
+* No private company dataset, private result, or credential file is included.
+* WESAD and IEEE raw files are large; use `--workers` according to available
+  RAM/CPU.
 
 ## Citation
 
-Cite the paper (to be posted on arXiv) and the public datasets:
-PPG-DaLiA (Reiss et al., 2019), WESAD (Schmidt et al., 2018), BAMI-1/2
-(Chung et al., 2020; Lee et al., 2019), IEEE SPC 2015 (Zhang et al., 2015),
-and BeliefPPG (Bieri et al., 2023).
+Cite the accompanying paper and the public datasets: PPG-DaLiA (Reiss et al.,
+2019), WESAD (Schmidt et al., 2018), BAMI-1/2 (Chung et al., 2020; Lee et
+al., 2019), IEEE SPC 2015 (Zhang et al., 2015), and BeliefPPG (Bieri et al.,
+2023).
+
+Code: https://github.com/mengzifds/wrist-ppg-hr-unet
