@@ -38,6 +38,22 @@ for streaming deployment the spectral branch supports fixed-lookahead/causal
 configurations. The hybrid model has 91,825 parameters (vs BeliefPPG's
 132,962) and 0.427 MFLOPs/s (vs 12.39 MFLOPs/s for BeliefPPG).
 
+## Model figures
+
+![Teacher vs Student (Hybrid) architecture](figures/fig1_model_architecture.png)
+
+**Figure 1.** Teacher (top) and Student / Hybrid (bottom) model architecture.
+The teacher is a full-context 80-bin spectral U-Net with an LSTM-16
+bottleneck; the student inherits the teacher's spectral weights and adds a
+causal time-domain branch whose 80-bin logits are added as a residual to the
+spectral logits.
+
+![Teacher-to-Hybrid training pipeline](figures/fig2_training_pipeline.png)
+
+**Figure 2.** Three-stage training and evaluation pipeline: (1) teacher
+training, (2) Teacher → Hybrid warm-start (Phase 1: frozen spectral branch;
+Phase 2: joint fine-tuning with KL distillation), (3) HMM-based evaluation.
+
 ## Public results (MAE, bpm)
 
 All numbers are from public datasets only; private local data are not
@@ -116,6 +132,7 @@ infer_hr.py                  inference CLI on precomputed features
 tests/test_pipeline.py       synthetic end-to-end and builder tests
 RESULTS.md                   public-only results
 checkpoints/                 verified fold weights + manifest + summary.json
+figures/                     model architecture and training pipeline figures
 ```
 
 ## Datasets and preprocessing
