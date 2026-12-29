@@ -97,8 +97,6 @@ src/
   train_hybrid_public_warmdistill.py
   train_wesad_fullteacher_hybrid.py
   eval_wesad_hybrid_hmm.py
-paper/
-  main.tex, refs.bib              arXiv-ready manuscript source
 RESULTS.md                        Full public-only results
 ```
 
