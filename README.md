@@ -387,3 +387,11 @@ al., 2019), IEEE SPC 2015 (Zhang et al., 2015), and BeliefPPG (Bieri et al.,
 2023).
 
 Code: https://github.com/mengzifds/wrist-ppg-hr-unet
+
+## License
+
+This code is released under the MIT License (see `LICENSE`).
+
+The public datasets used for training/evaluation (PPG-DaLiA, WESAD, BAMI-1/2,
+IEEE SPC 2015) are subject to their own licenses and terms of use; the MIT
+license applies to the code in this repository only.
