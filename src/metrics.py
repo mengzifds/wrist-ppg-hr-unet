@@ -1,4 +1,4 @@
-"""Evaluation metrics for per-second HR estimation."""
+"""Evaluation protocol copied from the original notebooks."""
 
 import numpy as np
 

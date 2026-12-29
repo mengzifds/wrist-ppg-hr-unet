@@ -1,49 +1,73 @@
-# Public PPG-DaLiA results (15-fold LOSO)
-All features use the 1.1875 s PPG–ACC delay correction (38 samples at 32 Hz; ACC delayed relative to PPG/ECG labels). Evaluation is subject-wise 15-fold LOSO: 13 training, 1 validation, and 1 test subject per fold; every subject is tested exactly once. Metrics are mean ± std across the 15 subject-level MAEs (raw window protocol, no test-time shift).
-## Main comparison
-| Method | Per-second MAE | Aligned ±20 s MAE | 8-s Window MAE | Win 5 bpm | Win 10 bpm |
-|---|---|---|---|---|---|
-| Spectral peak | - | - | 17.78 ± 9.06 | 0.522 | 0.603 |
-| Non-AR WaveNet | 6.06 ± 4.22 | 5.66 ± 4.36 | 5.91 ± 4.22 | 0.707 | 0.860 |
-| AR WaveNet (main) | 5.35 ± 4.56 | 4.92 ± 4.67 | 5.27 ± 4.55 | 0.761 | 0.897 |
+# Public-only results: Teacher → Hybrid vs BeliefPPG
 
-Micro over all 127500 test seconds / 63705 windows: AR per-second 5.38 bpm, window 5.30 bpm, win-5 0.763, win-10 0.897; non-AR per-second 6.04, window 5.89, win-5 0.706, win-10 0.860. AR improves on 12/15 subjects (median window MAE 3.65 vs 4.38 bpm).
+All numbers below are from public datasets only. MAE is in bpm. "Sum" is
+online sum-product HMM decoding; "Vit" is offline Viterbi decoding. Raw is
+expected-HR decoding without HMM.
 
-## Per subject (AR main / non-AR window)
-| Subject | Seconds | AR Sec MAE | AR Aligned | AR Win MAE | AR Win 5bpm | NonAR Win |
-|---|---|---|---|---|---|---|
-| S1 | 9000.0 | 3.74 | 3.24 | 3.66 | 0.768 | 4.82 |
-| S2 | 8100.0 | 3.53 | 3.14 | 3.48 | 0.784 | 4.38 |
-| S3 | 8700.0 | 2.65 | 2.01 | 2.54 | 0.872 | 3.05 |
-| S4 | 9000.0 | 5.48 | 5.21 | 5.31 | 0.618 | 5.36 |
-| S5 | 9300.0 | 18.69 | 18.39 | 18.53 | 0.659 | 9.41 |
-| S6 | 5100.0 | 2.73 | 2.18 | 2.60 | 0.862 | 3.83 |
-| S7 | 9300.0 | 3.72 | 3.02 | 3.65 | 0.850 | 12.08 |
-| S8 | 7800.0 | 13.04 | 12.93 | 13.02 | 0.550 | 17.96 |
-| S9 | 8400.0 | 5.27 | 5.09 | 5.10 | 0.650 | 5.47 |
-| S10 | 10500.0 | 1.91 | 1.80 | 1.76 | 0.933 | 2.21 |
-| S11 | 9000.0 | 3.90 | 3.17 | 3.77 | 0.773 | 3.61 |
-| S12 | 7800.0 | 6.56 | 6.47 | 6.53 | 0.582 | 6.21 |
-| S13 | 9000.0 | 2.87 | 2.00 | 2.87 | 0.839 | 3.26 |
-| S14 | 8700.0 | 3.19 | 2.46 | 3.22 | 0.805 | 3.73 |
-| S15 | 7800.0 | 3.05 | 2.75 | 3.00 | 0.870 | 3.30 |
+## PPG-DaLiA (15-fold LOSO)
 
-## Per-activity window MAE (bpm, micro over all folds)
-| Activity | Non-AR | AR |
-|---|---|---|
-| transient | 7.42 | 6.97 |
-| sitting | 4.84 | 2.69 |
-| stairs | 13.41 | 10.84 |
-| soccer | 6.14 | 8.18 |
-| cycling | 7.16 | 7.53 |
-| driving | 3.88 | 5.02 |
-| lunch | 3.98 | 3.32 |
-| walking | 8.95 | 6.37 |
-| working | 2.94 | 2.39 |
+| Method | Raw | Sum | Viterbi |
+|---|---:|---:|---:|
+| BeliefPPG paper | – | 3.57 ± 1.4 | 3.18 ± 1.3 |
+| BeliefPPG retrained (same folds) | – | 3.941 ± 1.463 | 3.525 ± 1.425 |
+| Old multi-stage limited D=2 | 3.484 | 3.465 | 3.266 |
+| Full-context 2 s LSTM16 teacher | 3.370 | 3.189 | 3.103 |
+| **Full-context teacher → hybrid** | **3.106** | **2.955** | **2.979** |
 
-## Protocol and training notes
-- LOSO folds: fold k uses S(k) as test, next subject cyclically as validation, remaining 13 as training.
-- Non-AR backbone: 200 epochs, seq 120 s, Adam lr 1e-3 cosine to 1e-5, batch 16, warm start for AR.
-- AR: 30 s × 150 epochs + 60 s × 80 epochs, batch 16, global cosine horizon 290, selected by validation L1 per fold.
-- Notch ablation (earlier fixed split S13-S15, pre-shift): non-AR window MAE 3.49 → 3.85 bpm; fixed accelerometer-harmonic notch is harmful on heterogeneous daily activities and is omitted from the main model.
-- Shift correction check on fixed S13-S15 split (non-AR): window MAE 3.49 → 3.51 (validation L1 5.00 → 4.83).
+## WESAD (15-fold LOSO; ECG Pan-Tompkins labels)
+
+| Method | Raw | Sum | Viterbi |
+|---|---:|---:|---:|
+| BeliefPPG paper | – | 4.28 ± 2.0 | 4.02 ± 1.9 |
+| BeliefPPG retrained (same labels/folds) | – | 4.209 ± 1.995 | 3.848 ± 2.039 |
+| Full-context LSTM16 teacher | 4.357 | 4.355 | 4.439 |
+| **Teacher → hybrid** | **4.176** | 4.241 | 4.221 |
+
+## BAMI-1 / BAMI-2 (LoSO)
+
+| Dataset | Method | Raw | Sum | Viterbi |
+|---|---|---:|---:|---:|
+| BAMI-1 | BeliefPPG paper | – | 2.00 | 2.12 |
+| BAMI-1 | Full-context teacher | 1.803 | – | – |
+| BAMI-1 | Hybrid from scratch | **1.769** | **1.736** | 1.843 |
+| BAMI-1 | Teacher → hybrid | 1.804 | 1.774 | **1.842** |
+| BAMI-2 | BeliefPPG paper | – | 1.48 | 1.46 |
+| BAMI-2 | Full-context teacher | 1.007 | – | – |
+| BAMI-2 | Hybrid from scratch | 1.052 | 1.028 | 1.238 |
+| BAMI-2 | **Teacher → hybrid** | **0.998** | **1.001** | **1.229** |
+
+## IEEE SPC 2015 (LoSO)
+
+| Dataset | Method | Raw | Sum | Viterbi |
+|---|---|---:|---:|---:|
+| IEEE train | BeliefPPG paper | 1.75 | – | 1.47 |
+| IEEE train | Full-context teacher | 1.361 | – | – |
+| IEEE train | Hybrid from scratch | **1.321** | 1.208 | 1.112 |
+| IEEE train | **Teacher → hybrid** | 1.377 | **1.091** | **1.089** |
+| IEEE test | BeliefPPG paper | 3.78 | – | 3.06 |
+| IEEE test | Full-context teacher | 4.048 | – | – |
+| IEEE test | Hybrid from scratch | 5.042 | 4.081 | **2.609** |
+| IEEE test | **Teacher → hybrid** | **3.981** | **3.514** | 3.015 |
+
+Notes: IEEE train/test subjects have substantial HR domain shift (train subject
+means 121–161 bpm; several test subjects 75–90 bpm). BAMI inputs are derived
+`[ppg_rls, ppg_fuse, ppg_lms, acc]` 80-bin spectra from raw MAT recordings.
+
+## Compute and causal/streaming operation
+
+| Model | Params | Latency / context | Output rate | Per-second compute |
+|---|---:|---|---:|---:|
+| BeliefPPG official | 132,962 | causal 20 s window | 2 s | **12.39 MFLOPs/s** |
+| Our hybrid (continuous 2 s branch, WESAD 3ch) | 91,825 | causal time branch (spectral branch mode selectable) | 2 s | **0.427 MFLOPs/s** |
+| Our 2 s limited-D2 spectral U-Net (public) | 32,513 | 4 s fixed lookahead | 2 s | **0.246 MFLOPs/s** |
+| Our causal strict current-time U-Net (public) | ~32k | causal, 0 s future | 1 s | **0.49 MFLOPs/s** |
+| Our causal target-delay D=5 U-Net (public) | ~32k | causal, fixed 5 s latency | 1 s | **0.49 MFLOPs/s** |
+
+BeliefPPG's causal streaming advantage is its online sum-product HMM and
+20 s local window, but it evaluates a 7×64×2 spectral attention branch plus a
+20 s raw-BVP CNN-LSTM every 2 s. Our hybrid's continuous time branch is causal
+and stateful at 2 s steps, and the spectral U-Net supports causal/fixed-
+lookahead streaming operation; the streaming configurations reduce per-second
+compute by ~25–50× versus BeliefPPG. The full-context teacher→hybrid model is
+an offline accuracy upper bound (noncausal full-session spectral context) and
+is reported separately.

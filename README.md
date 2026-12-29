@@ -1,121 +1,151 @@
-# Autoregressive Causal WaveNet for Wrist PPG Heart Rate Estimation
+# Causal Spectral-Temporal Hybrid U-Net for Wrist PPG Heart Rate Estimation
 
-Public-data research code for per-second autoregressive heart-rate (HR)
-estimation from wrist photoplethysmography (PPG) and accelerometer signals.
-All experiments use the public **PPG-DaLiA** dataset (UCI Machine Learning
-Repository, DOI 10.24432/C53890) and released code; no private or company
-data are included.
+Public-data research code for the **Teacher → Hybrid** PPG/ACC heart-rate
+estimation pipeline described in the accompanying paper. All experiments use
+public datasets only (PPG-DaLiA, WESAD, BAMI-1, BAMI-2 and IEEE SPC 2015).
+No private or company data are included.
 
 ## Method summary
 
-- 25 Hz features: normalized PPG (3 ch, single wrist channel replicated),
-  auxiliary LMS residual (3), a 9-configuration LMS residual bank (27),
-  3-axis ACC, and per-second ACC standard deviation (37 channels total).
-- PPG-ACC timing correction: the ACC stream is delayed by 1.1875 s
-  (38 samples at 32 Hz) relative to PPG and ECG labels, following the
-  systematic PPG-ACC offset correction used in KID-PPG.
-- Causal WaveNet backbone: 48 residual channels, 24 gated residual layers,
-  dilation cycle 8, ~0.45M parameters.
-- Per-second autoregressive loop feeding back HR (1 ch), predicted clean PPG
-  (3 ch), and hidden skip features (16 ch). Gradients are not truncated
-  through the feedback.
-- Auxiliary clean-PPG target: LMS residual band-passed around the reference
-  HR; loss = weighted HR L1 + 100 x PPG MSE.
-- Subject-wise 15-fold LOSO evaluation: 13 training, 1 validation, and 1 test
-  subject per fold; every subject is tested exactly once.
-- Training: non-AR backbone 200 epochs at 120 s; AR 30 s for 150 epochs and
-  60 s for 80 epochs (batch 16), global cosine horizon 290, best validation
-  checkpoint per fold.
+The hybrid model combines:
 
-## Dataset download
+1. **Spectral branch** – an 80-bin (2.5 bpm) frequency U-Net (base 16, max 32,
+   depth 4, WindowGroupNorm-40, bottleneck LSTM-16) producing per-frame
+   distributions over 80 HR bins (35–232.5 bpm).
+2. **Continuous time-domain branch** – a causal CNN (25 Hz → 5 Hz, dilated
+   convolutions) followed by an LSTM operating on the 2 s frame grid. It
+   consumes a `ppg_fuse`/BVP waveform, raw ACC activity, six label-free
+   spectral-quality features, and a projection of the spectral probability
+   vector.
+3. **Teacher → Hybrid training** – a full-context 2 s LSTM-16 spectral teacher
+   is trained first; the hybrid model is warm-started from it, then
+   fine-tuned in two stages: (i) frozen spectral branch, train the continuous
+   branch; (ii) low-lr joint fine-tuning with teacher KL regularization.
+4. **Optional fixed-lookahead/causal streaming inference** – the spectral
+   branch can be configured as a causal U-Net (`causal=True` or
+   `limited_lookahead=D`), making the full pipeline causal/streaming with
+   fixed latency and per-second compute far below BeliefPPG.
 
-Download PPG-DaLiA from the UCI repository:
+## Public results (MAE, bpm)
 
-```bash
-mkdir -p data/ppgdalia
-# Download https://archive.ics.uci.edu/static/public/495/ppg+dalia.zip
-unzip ppg_dalia.zip -d data/ppgdalia
-unzip data/ppgdalia/data.zip -d data/ppgdalia
-# Yields data/ppgdalia/PPG_FieldStudy/SX/SX.pkl (S1..S15)
+All numbers are from public datasets; private local data are not included.
+
+| Dataset | Method | Raw | Sum-product | Viterbi |
+|---|---|---:|---:|---:|
+| PPG-DaLiA (15-fold LOSO) | BeliefPPG paper | – | 3.57 | 3.18 |
+| | BeliefPPG retrained | – | 3.941 | 3.525 |
+| | Full-context teacher | 3.370 | 3.189 | 3.103 |
+| | **Teacher → hybrid** | **3.106** | **2.955** | **2.979** |
+| WESAD (15-fold LOSO) | BeliefPPG paper | – | 4.28 | 4.02 |
+| | BeliefPPG retrained | – | 4.209 | 3.848 |
+| | Full-context teacher | 4.357 | 4.355 | 4.439 |
+| | **Teacher → hybrid** | **4.176** | 4.241 | 4.221 |
+| BAMI-1 (25-fold LOSO) | BeliefPPG paper | – | 2.00 | 2.12 |
+| | **Hybrid from scratch** | **1.769** | **1.736** | 1.843 |
+| | Teacher → hybrid | 1.804 | 1.774 | **1.842** |
+| BAMI-2 (23-fold LOSO) | BeliefPPG paper | – | 1.48 | 1.46 |
+| | **Teacher → hybrid** | **0.998** | **1.001** | **1.229** |
+| IEEE train (12-fold LOSO) | BeliefPPG paper | 1.75 | – | 1.47 |
+| | **Teacher → hybrid** | 1.377 | **1.091** | **1.089** |
+| IEEE test (10-fold LOSO) | BeliefPPG paper | 3.78 | – | 3.06 |
+| | **Teacher → hybrid** | **3.981** | **3.514** | 3.015 |
+
+## Causal inference and per-second compute
+
+BeliefPPG uses a 20 s local sliding window and is causal for its online
+sum-product mode, but it repeatedly evaluates a 7×64×2 spectral attention
+branch plus a 20 s raw-BVP CNN-LSTM, measured at **12.39 MFLOPs/s** with
+132,962 parameters.
+
+Our model is much smaller and cheaper:
+
+| Model | Params | Output rate | Compute per output step | Per-second compute |
+|---|---:|---:|---:|---:|
+| BeliefPPG official | 132,962 | 2 s/step | ~24.8 MFLOPs/2 s | **12.39 MFLOPs/s** |
+| Hybrid (55-spec + continuous branch; WESAD 3ch) | 91,825 | 2 s/step | 0.853 MFLOPs/2 s | **0.427 MFLOPs/s** |
+| 2 s limited D=2 spectral U-Net (public) | 32,513 | 2 s/step | 0.493 MFLOPs/2 s | **0.246 MFLOPs/s** |
+| Causal strict current-time U-Net (public) | ~32k | 1 s/step | 0.49 MFLOPs/s | **0.49 MFLOPs/s** |
+| Causal target-delay D=5 U-Net (public) | ~32k | 1 s/step | 0.49 MFLOPs/s | **0.49 MFLOPs/s** |
+
+Thus the streaming/causal configuration is **~25–50× cheaper per second**
+than BeliefPPG at comparable/lower parameter count. The continuous branch is
+causal and stateful (LSTM state carries across 2 s steps; causal dilated CNN);
+the spectral U-Net can be run in causal or finite-lookahead mode. The best
+full-context teacher→hybrid variant uses offline full-session context and is
+reported separately as an accuracy upper bound.
+
+## Repository layout
+
+```
+src/
+  freq_tf_unet.py                 spectral 80-bin U-Net (causal/limited/full modes)
+  hybrid_model.py                 continuous BVP CNN-LSTM branch + fusion
+  freq_hmm.py                     HMM prior fitting, sum-product/Viterbi decoding
+  preprocess_utils.py             bandpass/AGC/LMS helpers
+  build_public_hybrid_aug.py      PPG-DaLiA hybrid data + time-domain augmentation
+  build_bami_80bin_2s.py          BAMI raw MAT parser
+  build_bami_hybrid_aug.py        BAMI hybrid data + augmentation
+  build_ieee_hybrid_aug.py        IEEE .ts parser + hybrid data
+  build_wesad_80bin_2s.py         WESAD spectra builder
+  build_wesad_time_branch_aux.py  WESAD BVP/activity/quality aux builder
+  build_wesad_aug_time_stretch.py WESAD time-domain speed perturbation
+  preprocessing.py                PPG-DaLiA wrist BVP/ACC feature extraction
+  train_spectral_teacher_generic.py
+  train_hybrid_generic_loso.py
+  train_hybrid_generic_warmdistill.py
+  eval_hybrid_generic_hmm.py
+  train_hybrid_public_warmdistill.py
+  train_wesad_fullteacher_hybrid.py
+  eval_wesad_hybrid_hmm.py
+paper/
+  main.tex, refs.bib              arXiv-ready manuscript source
+RESULTS.md                        Full public-only results
 ```
 
-The dataset is provided for research use; please cite Reiss et al., *Deep
-PPG: Large-Scale Heart Rate Estimation with Convolutional Neural Networks*,
-Sensors 19(14):3079, 2019.
+## Reproducing PPG-DaLiA
 
-## Preprocessing
+1. Download PPG-DaLiA from UCI
+   (`https://archive.ics.uci.edu/static/public/495/ppg+dalia.zip`) and
+   extract `PPG_FieldStudy/SX/SX.pkl`.
+2. Run the public feature preprocessing (25 Hz, 1.1875 s ACC timing
+   correction, LMS/RLS/fuse features):
+   ```bash
+   python -m src.preprocessing --zip data/ppgdalia/data.zip \
+     --out data/ppgdalia/npz_shift_orig
+   ```
+3. Build 80-bin 2 s datasets and auxiliary features:
+   ```bash
+   python -m src.build_public_hybrid_aug --workers 4
+   ```
+4. Train the full-context 2 s LSTM16 teacher (per fold) and the hybrid
+   warm-start model:
+   ```bash
+   python -m src.train_spectral_teacher_generic --dataset public \
+     --out-root runs/teacher_public --steps 2000 --aug-prob 0.5
+   python -m src.train_hybrid_public_warmdistill \
+     --student-root runs/teacher_public --out-root runs/hybrid_public \
+     --teacher-root runs/teacher_public --teacher-layout new \
+     --teacher-lstm --teacher-limited 0 --p1-steps 1500 --p2-steps 1500
+   python -m src.eval_hybrid_generic_hmm --dataset public \
+     --ckpt-dir runs/hybrid_public
+   ```
+   Exact fold-specific commands and fixed-latency baselines are documented in
+   `RESULTS.md`.
 
-```bash
-python -m src.preprocessing \
-  --zip data/ppgdalia/data.zip \
-  --out data/ppgdalia/npz \
-  --split data/ppgdalia/splits
-python -m src.make_loso_splits \
-  --npz-dir data/ppgdalia/npz --out-dir data/ppgdalia/loso
-```
+## Notes and caveats
 
-This resamples wrist BVP (64 Hz) and ACC (32 Hz) to 25 Hz, applies the
-1.1875 s ACC delay (`--acc-shift 0` disables it), interpolates the
-ECG-derived 8-s window HR labels (2-s stride) at window centres to 1 Hz,
-computes all features and the clean-PPG target, cuts recordings into
-non-overlapping 300-s chunks, and creates a fixed 10/2/3 split. Run
-`src.make_loso_splits` to build the subject-wise 15-fold LOSO splits used in
-the paper. Pass `--notch` to additionally build the accelerometer-harmonic
-notch ablation features.
-
-## Training
-
-Example for LOSO fold 0:
-
-```bash
-# 1. Non-autoregressive causal WaveNet backbone
-python -m src.train_nonar \
-  --data-dir data/ppgdalia/loso/fold0 \
-  --seq-len 120 --batch-size 16 --epochs 200 \
-  --lr 1e-3 --lr-min 1e-5 --out-dir runs/loso/fold0_nonar
-
-# 2. Autoregressive WaveNet (warm-started from the non-AR backbone)
-python -m src.train_ar \
-  --data-dir data/ppgdalia/loso/fold0 \
-  --init-from-nonar runs/loso/fold0_nonar/best.pth \
-  --seq-lens 30,60 --stage-epochs 150,80 --stage-batch-sizes 16,16 \
-  --lr 1e-3 --lr-min 1e-5 --lr-schedule global_cosine --cosine-horizon 290 \
-  --ppg-weight 100 --high-hr-threshold 160 --high-hr-boost 1.0 \
-  --high-hr-crop-prob 0.4 --out-dir runs/loso/fold0_ar
-```
-
-`--detach-feedback` is an opt-in flag; omitting it keeps gradients through
-the per-second feedback (used for all paper results).
-
-## Evaluation
-
-```bash
-python -m src.evaluate \
-  --ckpt runs/loso/fold0_ar/best.pth --model ar \
-  --data-dir data/ppgdalia/loso/fold0 --split test \
-  --out-dir runs/eval --save-pred
-```
-
-`src/evaluate.py` reports per-second MAE, +/-20 s lag-aligned MAE, the
-PPG-DaLiA 8-s window (2-s stride) MAE, 5/10-bpm hit rates, per-subject
-metrics, and per-activity micro metrics.
-
-## Results (15-fold LOSO, PPG-DaLiA)
-
-Mean ± std across 15 subject-level MAEs:
-
-| Method | Per-second MAE | Aligned ±20 s | 8-s Window MAE | Win 5 bpm | Win 10 bpm |
-|---|---|---|---|---|---|
-| Spectral peak | - | - | 17.78 ± 9.06 | 0.522 | 0.603 |
-| Non-AR WaveNet | 6.06 ± 4.22 | 5.66 ± 4.36 | 5.91 ± 4.22 | 0.707 | 0.860 |
-| **AR WaveNet (main)** | **5.36 ± 4.56** | **4.92 ± 4.67** | **5.27 ± 4.55** | **0.761** | **0.897** |
-
-AR improves over non-AR on 12/15 subjects (median window MAE 3.65 vs
-4.38 bpm). Errors concentrate on S5 and S8. See `RESULTS.md` for per-subject
-and per-activity tables and `paper/main.tex` for the full paper. Example
-shift-corrected checkpoints for LOSO fold 12 (S13) are in `checkpoints/`.
+- WESAD official zip does not include GeneratedLabels; our evaluation uses
+  ECG Pan-Tompkins-derived labels (same labels for BeliefPPG retraining and
+  our models).
+- IEEE test has strong HR/domain shift between train and test subjects
+  (train means 121–161 bpm; several test subjects 75–90 bpm).
+- BAMI hybrid inputs use derived `[ppg_rls, ppg_fuse, ppg_lms, acc]` spectra
+  from the public raw MAT files.
+- No private company dataset, private result, or credential file is included.
 
 ## Citation
 
-If you use this code, please cite the PPG-DaLiA dataset paper and this
-repository's paper (citation to be added after arXiv posting).
+Cite the paper (to be posted on arXiv) and the public datasets:
+PPG-DaLiA (Reiss et al., 2019), WESAD (Schmidt et al., 2018), BAMI-1/2
+(Chung et al., 2020; Lee et al., 2019), IEEE SPC 2015 (Zhang et al., 2015),
+and BeliefPPG (Bieri et al., 2023).
